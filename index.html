@@ -1,229 +1,601 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>旋转乒乓 - 乒乓球装备商城</title><style>
-:root{--bg:#0f0f15;--card:#1a1a25;--bor:#2a2a3a;--t:#e0e0e8;--t2:#9090a0;--gc:#d4a853;--gl:linear-gradient(135deg,#d4a853,#e8c97a);--rd:#f85149;--gr:#3fb950;--ac:#58a6ff}
+<meta name="description" content="旋转乒乓 Pro - WTT级专业乒乓球装备电商平台，全球物流，多币种结算">
+<meta name="theme-color" content="#08080f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="旋转乒乓Pro">
+<title>旋转乒乓 Pro - 专业乒乓装备商城</title>
+<style>
+:root{--bg:#08080f;--card:#101018;--card2:#181828;--bor:#202038;--t:#e8e8f4;--t2:#8888a8;--t3:#555570;--gc:#d4a853;--gl:linear-gradient(135deg,#d4a853,#f0d878);--rd:#f85149;--gr:#3fb950;--ac:#58a6ff;--ra:12px;--sh:0 4px 24px rgba(0,0,0,.4)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--t);font:15px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;min-height:100vh;padding-bottom:70px}
-.bar{position:sticky;top:0;z-index:100;background:#151520;border-bottom:1px solid var(--bor);display:flex;align-items:center;padding:10px 16px;gap:10px}
-.bar .logo{font-size:19px;font-weight:700;background:var(--gl);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;cursor:pointer}
-.bar input{flex:1;max-width:400px;padding:8px 14px;border-radius:20px;border:1px solid var(--bor);background:#1e1e30;color:var(--t);font-size:14px;outline:none}
-.bar input:focus{border-color:var(--gc)}
-.bar .abtn{background:none;border:1px solid var(--bor);color:var(--t);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:14px;white-space:nowrap}
-.bar .abtn:hover,.bar .abtn.on{border-color:var(--gc);color:var(--gc)}
-.tabs{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#151520;border-top:1px solid var(--bor);display:flex}
-.tabs button{flex:1;padding:10px 6px;background:none;border:none;color:var(--t2);font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.tabs button.on{color:var(--gc)}
-.tabs button span{font-size:18px}
-.cats{display:flex;gap:6px;padding:10px 16px;flex-wrap:wrap}
-.cats b{padding:5px 14px;border-radius:14px;font-size:13px;cursor:pointer;background:#1a1a28;color:var(--t2);font-weight:400;border:1px solid transparent;transition:.15s}
-.cats b:hover,.cats b.on{color:var(--gc);border-color:var(--gc);background:rgba(212,168,83,.08)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:0 16px 16px}
-.card{border:1px solid var(--bor);border-radius:10px;overflow:hidden;background:var(--card);transition:.2s}
-.card:active{transform:scale(.98)}
-.card .img{height:140px;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,#1a1a28,#22223a);position:relative}
-.card .img .tag{position:absolute;top:6px;left:6px;background:var(--gl);color:#000;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:600}
-.card .bd{padding:10px}
-.card h3{font-size:14px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .desc{font-size:11px;color:var(--t2);margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .ft{display:flex;justify-content:space-between;align-items:center}
-.card .price{font-size:17px;font-weight:700;color:var(--gc)}
-.card .price s{font-size:11px;color:#666;margin-left:4px}
-.card .add{background:var(--gl);color:#000;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600}
-</style>
+body{background:var(--bg);color:var(--t);font:14px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;min-height:100vh;padding-bottom:70px}
+.hdr{position:sticky;top:0;z-index:100;background:rgba(16,16,24,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--bor);display:flex;align-items:center;padding:0 20px;height:56px;gap:16px}
+.hdr .logo{font-size:18px;font-weight:800;background:var(--gl);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;letter-spacing:-.5px}
+.hdr .nav{display:flex;gap:4px;margin-left:auto}
+.hdr .nav a{padding:8px 14px;border-radius:8px;color:var(--t2);text-decoration:none;font-size:13px;cursor:pointer;transition:.15s}
+.hdr .nav a:hover,.hdr .nav a.on{color:var(--gc);background:rgba(212,168,83,.08)}
+.hdr .acts{display:flex;gap:8px;align-items:center}
+.hdr .abtn{background:none;border:1px solid var(--bor);color:var(--t2);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:12px;transition:.15s}
+.hdr .abtn:hover{border-color:var(--gc);color:var(--gc)}
+.hdr .abtn .cnt{background:var(--rd);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:4px}
+.hdr .hamburger{display:none;background:none;border:none;color:var(--t);font-size:24px;cursor:pointer;padding:4px}
+.main{padding:24px;max-width:1200px;margin:0 auto}
+.hero{position:relative;background:linear-gradient(135deg,#1a1a30,#0d0d20);border:1px solid var(--bor);border-radius:var(--ra);padding:48px 32px;margin-bottom:24px;overflow:hidden}
+.hero::before{content:"";position:absolute;top:0;right:0;width:300px;height:300px;background:radial-gradient(circle,rgba(212,168,83,.15),transparent 70%);border-radius:50%}
+.hero h1{font-size:32px;font-weight:800;background:var(--gl);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;position:relative}
+.hero p{color:var(--t2);font-size:15px;max-width:500px;position:relative}
+.hero .btns{margin-top:20px;display:flex;gap:10px;position:relative}
+.hero .btns button{padding:10px 22px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-family:inherit;font-weight:600;transition:.15s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--bor);border-radius:var(--ra);padding:20px}
+.stat .sv{font-size:30px;font-weight:700}.stat .sl{font-size:12px;color:var(--t2);margin-top:4px}
+.sec{margin-bottom:28px}.sec h2{font-size:18px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--bor);border-radius:var(--ra);overflow:hidden;transition:.2s;cursor:pointer}
+.pcard:hover{transform:translateY(-2px);border-color:var(--gc);box-shadow:var(--sh)}
+.pcard .pimg{height:160px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,var(--card2),#1e1e30);position:relative}
+.pcard .pimg img{width:100%;height:100%;object-fit:cover}
+.pcard .pimg .ptag{position:absolute;top:8px;left:8px;background:var(--gl);color:#000;font-size:10px;padding:3px 8px;border-radius:4px;font-weight:600}
+.pcard .pbd{padding:14px}.pcard h3{font-size:15px;font-weight:600;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .pdsc{font-size:12px;color:var(--t2);margin-bottom:10px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .pft{display:flex;justify-content:space-between;align-items:center}
+.pcard .ppr{font-size:18px;font-weight:700;color:var(--gc)}
+.pcard .ppr s{font-size:12px;color:var(--t3);margin-left:6px}
+.pcard .padd{background:var(--gl);color:#000;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--bor)}
+.tbl th{color:var(--t2);font-weight:500;font-size:11px;text-transform:uppercase;background:var(--card2);position:sticky;top:0}
+.tbl tr:hover td{background:rgba(255,255,255,.015)}
+.tbl-container{max-height:500px;overflow-y:auto;border:1px solid var(--bor);border-radius:var(--ra);background:var(--card)}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.badge-ok{background:rgba(63,185,80,.12);color:var(--gr)}
+.badge-pd{background:rgba(212,168,83,.12);color:var(--gc)}
+.badge-sp{background:rgba(88,166,255,.12);color:var(--ac)}.badge-xx{background:rgba(248,81,73,.12);color:var(--rd)}.badge-new{background:rgba(139,92,246,.12);color:var(--pr)}
+.badge-xx{background:rgba(248,81,73,.12);color:var(--rd)}
+.btn{padding:9px 18px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-family:inherit;font-weight:600;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.btn-gold{background:var(--gl);color:#000}.btn-gold:hover{opacity:.9}
+.btn-out{background:none;border:1px solid var(--bor);color:var(--t)}.btn-out:hover{border-color:var(--gc)}
+.btn-red{background:none;border:1px solid #3a1a1a;color:var(--rd)}.btn-red:hover{background:rgba(248,81,73,.08)}
+.btn-blue{background:var(--ac);color:#fff}.btn-sm{padding:5px 10px;font-size:11px}
+.f-row{display:flex;gap:10px;margin-bottom:10px;align-items:center}
+.f-row label{width:90px;font-size:13px;color:var(--t2);flex-shrink:0;text-align:right}
+.f-row input,.f-row select,.f-row textarea{flex:1;padding:9px 12px;border-radius:8px;border:1px solid var(--bor);background:var(--card2);color:var(--t);font-size:13px;font-family:inherit;outline:none}
+.f-row input:focus,.f-row select:focus,.f-row textarea:focus{border-color:var(--gc)}
+.f-row textarea{min-height:70px;resize:vertical}
 
+/* === BUTTONS === */
+.btn{padding:10px 22px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-family:inherit;font-weight:600;transition:.15s}
+.btn-gold{background:var(--gl);color:#000}.btn-gold:hover{opacity:.9}
+.btn-out{background:transparent;border:1px solid var(--bor);color:var(--t)}.btn-out:hover{border-color:var(--gc);color:var(--gc)}
+.btn-red{background:transparent;border:1px solid var(--rd);color:var(--rd)}.btn-red:hover{background:var(--rd);color:#fff}
+.btn-sm{padding:5px 12px;font-size:12px;border-radius:6px}
+/* === FORM === */
+.f-row{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.f-row label{min-width:60px;font-size:13px;color:var(--t2);text-align:right}
+.f-row input,.f-row select,.f-row textarea{flex:1;padding:8px 12px;border-radius:6px;border:1px solid var(--bor);background:var(--card2);color:var(--t);font-family:inherit;font-size:13px;outline:none}
+.f-row input:focus,.f-row select:focus,.f-row textarea:focus{border-color:var(--gc)}
+.f-row textarea{min-height:60px;resize:vertical}
+/* === PRODUCT DETAIL === */
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pd-img{height:300px;display:flex;align-items:center;justify-content:center;font-size:100px;background:linear-gradient(135deg,var(--card2),#1e1e30);border-radius:var(--ra);border:1px solid var(--bor)}
+.pd-img img{width:100%;height:100%;object-fit:cover;border-radius:var(--ra)}
+.pd-info h2{font-size:24px;margin-bottom:8px}
+.pd-info .pd-brand{color:var(--ac);font-size:13px;margin-bottom:8px}
+.pd-info .pd-price{font-size:28px;font-weight:700;color:var(--gc);margin-bottom:8px}
+.pd-info .pd-price s{font-size:16px;color:var(--t3);margin-left:8px}
+.pd-info .pd-desc{color:var(--t2);font-size:14px;line-height:1.6;margin-bottom:12px}
+.pd-info .pd-spec{color:var(--t3);font-size:12px;margin-bottom:16px}
+.pd-info .pd-acts{display:flex;gap:10px}
+/* === SEARCH === */
+.search-bar{display:flex;gap:8px;margin-bottom:16px}
+.search-bar input{flex:1;padding:10px 14px;border-radius:8px;border:1px solid var(--bor);background:var(--card2);color:var(--t);font-size:14px;font-family:inherit;outline:none}
+.search-bar input:focus{border-color:var(--gc)}
+.search-bar select{padding:10px 12px;border-radius:8px;border:1px solid var(--bor);background:var(--card2);color:var(--t);font-size:13px;font-family:inherit;cursor:pointer;outline:none}
+/* === CART ENHANCEMENTS === */
+.cart-sum .coupon-row{display:flex;gap:6px;margin:8px 0}
+.cart-sum .coupon-row input{flex:1;padding:6px 10px;border-radius:6px;border:1px solid var(--bor);background:var(--card2);color:var(--t);font-size:12px;outline:none}
+.cart-sum .coupon-row input:focus{border-color:var(--gc)}
+.cart-item .ci-qty{display:flex;align-items:center;gap:4px}
+.cart-item .ci-qty button{background:var(--card2);border:1px solid var(--bor);color:var(--t);width:24px;height:24px;border-radius:4px;cursor:pointer;font-size:14px;line-height:1}
+/* === EMPTY STATE === */
+.empty{text-align:center;padding:60px 20px;color:var(--t3)}
+.empty .empty-icon{font-size:60px;margin-bottom:16px}
+.empty p{font-size:15px}
+/* === FOOTER === */
+.ft{text-align:center;padding:24px;color:var(--t3);font-size:11px;border-top:1px solid var(--bor);margin-top:24px}
+.ft a{color:var(--ac);text-decoration:none}
+/* === MOBILE NAV === */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(16,16,24,.98);backdrop-filter:blur(12px);border-top:1px solid var(--bor);z-index:200;padding:8px 0}
+.mobile-nav .mn-inner{display:flex;justify-content:space-around}
+.mobile-nav .mn-item{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--t2);font-size:10px;cursor:pointer;padding:4px 12px;border-radius:8px}
+.mobile-nav .mn-item.on{color:var(--gc)}
+.mobile-nav .mn-item .mni{font-size:20px}.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border:1px solid var(--bor);border-radius:var(--ra);padding:24px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:var(--sh)}
+.modal h2{font-size:18px;margin-bottom:16px;background:var(--gl);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.modal .m-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.cart-panel{position:fixed;top:0;right:0;width:400px;max-width:95vw;height:100vh;background:#101018;border-left:1px solid var(--bor);z-index:250;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+.cart-panel.open{transform:translateX(0)}
+.cart-panel .ch{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--bor)}
+.cart-items{flex:1;overflow-y:auto;padding:8px}
+.cart-item{display:flex;gap:8px;align-items:center;padding:10px;border-bottom:1px solid var(--bor);font-size:13px}
+.cart-sum{padding:16px;border-top:1px solid var(--bor);text-align:right;font-size:16px}
+.cart-sum .total{font-size:22px;font-weight:700;color:var(--gc)}
+.cart-sum button{margin-top:8px;width:100%;padding:12px}
+.ship-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ship-card{border:2px solid var(--bor);border-radius:var(--ra);padding:16px;cursor:pointer;transition:.15s;text-align:center}
+.ship-card:hover,.ship-card.sel{border-color:var(--gc);background:rgba(212,168,83,.04)}
+.ship-card .sc-name{font-weight:700;font-size:15px;margin-bottom:4px}
+.ship-card .sc-info{font-size:12px;color:var(--t2)}
+.ship-card .sc-price{font-size:14px;color:var(--gc);font-weight:600;margin-top:4px}
+.img-up{width:100%;height:160px;border:2px dashed var(--bor);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;overflow:hidden;position:relative}
+.img-up:hover{border-color:var(--gc)}
+.img-up img{width:100%;height:100%;object-fit:cover}
+.img-up .ph{color:var(--t3);font-size:40px}
+.toast{position:fixed;top:16px;right:16px;padding:12px 20px;border-radius:8px;font-size:13px;z-index:999;animation:fadeIn .3s;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.toast-ok{background:var(--gr);color:#fff}
+.toast-err{background:var(--rd);color:#fff}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.hdr{padding:0 12px;gap:8px}.hdr .nav{display:none}.hdr .hamburger{display:block}.hdr .acts{gap:4px}.hero{padding:32px 20px}.hero h1{font-size:24px}.pgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.main{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.pd-grid{grid-template-columns:1fr}.pd-img{height:200px}.mobile-nav{display:block}body{padding-bottom:70px}.cart-panel{width:100vw;max-width:100vw}.ship-grid{grid-template-columns:repeat(2,1fr)}.hdr .abtn{padding:6px 8px;font-size:11px}}
+@media print{body{background:#fff!important;color:#000!important}.hdr,.modal-overlay,.cart-panel{display:none!important}}
+</style>
 </head>
 <body>
-<div class="bar"><span class="logo" id="storeTitle" onclick="switchTab('shop')">🏓 旋转乒乓</span><input id="search" placeholder="🔍 搜索商品..." oninput="doSearch()"><button class="abtn" onclick="toggleCart()">🛒 <b id="cc">0</b></button></div>
-<div id="content"></div>
-
-<div class="cart-panel" id="cartPanel">
-<div class="ch"><h3>🛒 购物车</h3><button onclick="toggleCart()">✕</button></div>
-<div class="cart-items" id="cartItems"></div>
-<div class="cart-sum" id="cartSum"></div>
-</div>
-
+<div class="hdr"><span class="logo" onclick="nav('shop')" id="storeTitle">🏓 旋转乒乓 Pro</span><div class="nav" id="topNav"><a data-p="shop" class="on" onclick="nav('shop')">首页</a><a data-p="products" onclick="nav('products')">商品</a><a data-p="orders" onclick="nav('orders')">订单</a><a data-p="logistics" onclick="nav('logistics')">物流</a><a data-p="customers" onclick="nav('customers')">客户</a><a data-p="admin" onclick="nav('admin')">管理</a></div><div class="acts"><button class="abtn hamburger" onclick="toggleMobileMenu()" title="菜单">☰</button><button class="abtn" id="langBtn" onclick="switchLang()">EN</button><select class="abtn" id="curSel" onchange="switchCur()"><option value="CNY">¥ CNY</option><option value="USD">$ USD</option>
+<option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="JPY">¥ JPY</option><option value="KRW">₩ KRW</option></select><button class="abtn" onclick="toggleCart()">🛒<span class="cnt" id="cc">0</span></button></div></div>
+<div class="main" id="content"></div><div class="ft">© 2026 <a href="#" onclick="nav(&quot;shop&quot;)">旋转乒乓 Pro</a> · WTT级专业乒乓装备 · <span id="ftLang">全球直达 | Worldwide Shipping</span></div></div>
+<div class="cart-panel" id="cartPanel"><div class="ch"><h3>🛒 购物车</h3><button style="background:none;border:none;color:var(--t);font-size:20px;cursor:pointer" onclick="toggleCart()">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-sum" id="cartSum"></div></div>
 <div class="modal-overlay" id="modal"><div class="modal" id="modalBody"></div></div>
-
-<div class="tabs" id="tabs">
-<button data-tab="shop" class="on" onclick="switchTab('shop')"><span>🏠</span>首页</button>
-<button data-tab="products" onclick="switchTab('products')"><span>📦</span>商品</button>
-<button data-tab="orders" onclick="switchTab('orders')"><span>📋</span>订单</button>
-<button data-tab="admin" onclick="switchTab('admin')"><span>⚙️</span>管理</button>
-</div>
-
+<div class="modal-overlay" id="imgModal"><div class="modal"><h2>上传图片</h2><input type="file" accept="image/*" id="imgInput" style="display:none" onchange="handleImg(event)"><div class="img-up" id="imgPrev" onclick="document.getElementById('imgInput').click()"><span class="ph">📷 点击上传</span></div><div style="margin-top:10px;font-size:12px;color:var(--t3)">或输入URL：</div><input id="imgUrl" style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--bor);background:var(--card2);color:var(--t);margin-top:6px" placeholder="https://..."><div class="m-acts" style="margin-top:12px"><button class="btn btn-out" onclick="closeImgModal()">取消</button><button class="btn btn-gold" onclick="confirmImg()">确定</button></div></div></div>
 <script>
-// DATA
-var P=[{id:1,n:"专业碳纤维球拍",c:"底板",p:299,o:399,s:50,i:"🏓",d:"5木2碳结构，速度快旋转强，适合进攻型打法",sp:"重量:85g±3g | 层数:5+2 | 拍柄:FL",b:"蝴蝶",f:!0},{id:2,n:"训练级纯木球拍",c:"底板",p:129,o:169,s:80,i:"🏸",d:"7层纯木，手感柔和控球好，适合初学到中级",sp:"重量:80g±3g | 层数:7 | 拍柄:CS",b:"斯蒂卡",f:!1},{id:3,n:"三星比赛用球10只装",c:"乒乓球",p:59,o:69,s:200,i:"🏓",d:"ITTF认证比赛用球，弹性均匀耐打",sp:"星级:三星 | 数量:10只 | 颜色:白",b:"双鱼",f:!0},{id:4,n:"一星训练球100只装",c:"乒乓球",p:89,o:99,s:150,i:"⚪",d:"高性价比训练球，弹跳稳定",sp:"星级:一星 | 数量:100只",b:"红双喜",f:!1},{id:5,n:"防滑乒乓球鞋",c:"球鞋",p:189,o:239,s:40,i:"👟",d:"透气网面+橡胶大底，抓地力强",sp:"尺码:36-44 | 颜色:黑/白",b:"李宁",f:!1},{id:6,n:"专业球拍套",c:"配件",p:49,o:59,s:100,i:"🎓",d:"加厚防护，可放2支球拍+3颗球",sp:"容量:2拍+球 | 材质:牛津布",b:"旋转乒乓",f:!1},{id:7,n:"运动速干毛巾",c:"配件",p:39,o:49,s:120,i:"🧣",d:"冷感面料快速吸汗，运动必备",sp:"尺寸:80x40cm",b:"旋转乒乓",f:!0},{id:8,n:"训练器套装",c:"配件",p:128,o:168,s:30,i:"🎾",d:"发球机+集球网套装，高效训练",sp:"含发球机+集球网+50球",b:"旋转乒乓",f:!1},{id:9,n:"防滑手柄胶带",c:"配件",p:25,o:35,s:200,i:"🎀",d:"吸汗防滑，握感舒适，3卷装",sp:"数量:3卷",b:"旋转乒乓",f:!1},{id:10,n:"折叠裁判椅",c:"器材",p:258,o:298,s:20,i:"🪑",d:"轻便折叠，高度可调",sp:"高度:可调 | 承重:150kg",b:"旋转乒乓",f:!1}];
-var O=[],C=[],tab="shop",curCat="all",SET={name:"旋转乒乓",phone:"",wechat:"",addr:""};
+// ==================== DATA ====================
+var P=[{id:1,n:"专业碳纤维球拍",c:"底板",p:299,o:399,s:50,i:"🏓",iu:"",d:"5木2碳结构，速度快旋转强，适合进攻型打法 | 5+2 carbon blade, fast speed & strong spin",sp:"重量:85g±3g | 层数:5+2 | 拍柄:FL",b:"蝴蝶",f:!0,tags:"pro,attack"},{id:2,n:"训练级纯木球拍",c:"底板",p:129,o:169,s:80,i:"🏸",iu:"",d:"7层纯木，手感柔和控球好，适合初学者 | 7-ply all-wood, soft touch & control",sp:"重量:80g±3g | 层数:7 | 拍柄:CS",b:"斯蒂卡",f:!1,tags:"train,beginner"},{id:3,n:"三星比赛用球 10只装",c:"乒乓球",p:59,o:69,s:200,i:"🏓",iu:"",d:"ITTF认证比赛用球，弹性均匀耐打 | ITTF approved 3-star balls",sp:"星级:三星 | 数量:10只 | 颜色:白",b:"双鱼",f:!0,tags:"match,ball"},{id:4,n:"一星训练球 100只装",c:"乒乓球",p:89,o:99,s:150,i:"⚪",iu:"",d:"高性价比训练球，弹跳稳定 | Budget training balls, stable bounce",sp:"星级:一星 | 数量:100只",b:"红双喜",f:!1,tags:"train,ball"},{id:5,n:"防滑乒乓球鞋",c:"球鞋",p:189,o:239,s:40,i:"👟",iu:"",d:"透气网面+橡胶大底，抓地力强 | Breathable mesh + rubber sole",sp:"尺码:36-44 | 颜色:黑/白",b:"李宁",f:!1,tags:"shoe,pro"},{id:6,n:"专业球拍套",c:"配件",p:49,o:59,s:100,i:"🎒",iu:"",d:"加厚防护，可放2支球拍+3颗球 | Holds 2 paddles + 3 balls",sp:"容量:2拍+球 | 材质:牛津布",b:"旋转乒乓",f:!1,tags:"case"},{id:7,n:"运动速干毛巾",c:"配件",p:39,o:49,s:120,i:"🧣",iu:"",d:"冷感面料快速吸汗，运动必备 | Cool-feel quick-dry towel",sp:"尺寸:80x40cm",b:"旋转乒乓",f:!0,tags:"towel"},{id:8,n:"训练器套装",c:"配件",p:128,o:168,s:30,i:"🎾",iu:"",d:"发球机+集球网套装，高效训练 | Robot + net combo",sp:"含发球机+集球网+50球",b:"旋转乒乓",f:!1,tags:"train,robot"},{id:9,n:"防滑手柄胶带 3卷",c:"配件",p:25,o:35,s:200,i:"🎀",iu:"",d:"吸汗防滑，握感舒适 | Anti-slip grip tape, 3 rolls",sp:"数量:3卷",b:"旋转乒乓",f:!1,tags:"tape"},{id:10,n:"折叠裁判椅",c:"器材",p:258,o:298,s:20,i:"🪑",iu:"",d:"轻便折叠，高度可调 | Portable umpire chair",sp:"高度:可调 | 承重:150kg",b:"旋转乒乓",f:!1,tags:"chair"}];
+var O=[],C=[],CS=[],page="shop",cat="all",searchQ="";
+var SET={name:"旋转乒乓 Pro",phone:"",wechat:"",addr:"",logo:"",email:""};
 
+// ==================== PERSISTENCE ====================
 function gK(k,d){try{var v=localStorage.getItem("pp_"+k);return v?JSON.parse(v):d}catch(e){return d}}
 function sK(k,v){try{localStorage.setItem("pp_"+k,JSON.stringify(v))}catch(e){}}
-function save(k){sK(k,k==="p"?P:k==="o"?O:k==="c"?C:SET)}
+function save(k){sK(k,k==="p"?P:k==="o"?O:k==="c"?C:k==="cs"?CS:SET)}
+P=gK("p",P);O=gK("o",[]);C=gK("c",[]);CS=gK("cs",[]);SET=gK("set",SET);
 
-function init(){
-P=gK("p",P);O=gK("o",O);C=gK("c",C);SET=gK("set",SET);
-document.getElementById("storeTitle").textContent="🏓 "+SET.name;
-render();updateCC();
-document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeModal()});
+// ==================== I18N & CURRENCY ====================
+var lang=gK("lang","zh"),cur=gK("cur","CNY");
+var R={CNY:1,USD:0.14,EUR:0.13,GBP:0.11,JPY:21.5,KRW:195};
+var curSym={CNY:"¥",USD:"$",EUR:"€",GBP:"£",JPY:"¥",KRW:"₩"};
+var T={zh:{shop:"首页",products:"商品",orders:"订单",logistics:"物流",customers:"客户",admin:"管理",revenue:"总营收",pending:"待处理",active:"在售",warn:"预警",addProd:"添加商品",export:"导出数据",import:"导入备份",settings:"店铺设置",ordersList:"订单列表",custList:"客户列表",logisticsInfo:"物流信息",checkout:"结算",cartEmpty:"购物车是空的",addToCart:"加入购物车",remove:"删除",edit:"编辑",save:"保存",cancel:"取消",confirm:"确定",search:"搜索商品...",all:"全部",phone:"电话",email:"邮箱",addr:"地址",name:"名称",price:"价格",origPrice:"原价",stock:"库存",category:"分类",brand:"品牌",desc:"描述",spec:"规格",tags:"标签",featured:"推荐",actions:"操作",orderNo:"订单号",customer:"客户",amount:"金额",status:"状态",date:"日期",statusMap:{pending:"待处理",paid:"已付款",shipped:"已发货",delivered:"已签收",cancelled:"已取消"},couponCode:"优惠码",apply:"使用",shipEst:"预估运费",total:"合计",viewDetail:"查看详情",backToShop:"返回首页",noOrders:"暂无订单",noCustomers:"暂无客户",slogan:"WTT级专业乒乓装备，全球直达",heroTitle:"专业乒乓装备商城",heroDesc:"从底板到胶皮，从球鞋到配件，一站式采购。14家国际物流，多币种结算，服务全球乒友。",ctaShop:"开始选购",ctaAdmin:"商家管理"},
+en:{shop:"Home",products:"Products",orders:"Orders",logistics:"Logistics",customers:"Customers",admin:"Admin",revenue:"Revenue",pending:"Pending",active:"Active",warn:"Warning",addProd:"Add Product",export:"Export",import:"Import",settings:"Settings",ordersList:"Orders",custList:"Customers",logisticsInfo:"Shipping",checkout:"Checkout",cartEmpty:"Cart is empty",addToCart:"Add to Cart",remove:"Remove",edit:"Edit",save:"Save",cancel:"Cancel",confirm:"Confirm",search:"Search products...",all:"All",phone:"Phone",email:"Email",addr:"Address",name:"Name",price:"Price",origPrice:"Orig.",stock:"Stock",category:"Category",brand:"Brand",desc:"Description",spec:"Specs",tags:"Tags",featured:"Featured",actions:"Actions",orderNo:"Order#",customer:"Customer",amount:"Amount",status:"Status",date:"Date",statusMap:{pending:"Pending",paid:"Paid",shipped:"Shipped",delivered:"Delivered",cancelled:"Cancelled"},couponCode:"Coupon",apply:"Apply",shipEst:"Est. Shipping",total:"Total",viewDetail:"View",backToShop:"Back",noOrders:"No orders yet",noCustomers:"No customers yet",slogan:"Pro Table Tennis Equipment, Worldwide Delivery",heroTitle:"Pro Table Tennis Store",heroDesc:"From blades to rubbers, shoes to accessories. 14 global carriers, multi-currency, serving players worldwide.",ctaShop:"Shop Now",ctaAdmin:"Dashboard"}};
+function t(k){return (T[lang]&&T[lang][k])||(T.zh[k]||k)}
+function ts(k){var m=T[lang]&&T[lang].statusMap;return m?m[k]||k:k}
+function fp(v){var amt=v*R[cur];return curSym[cur]+(cur==="JPY"||cur==="KRW"?Math.round(amt):amt.toFixed(2))}
+function fd(d){if(!d)return"";d=new Date(d);return d.getFullYear()+"-"+(d.getMonth()+1).toString().padStart(2,"0")+"-"+d.getDate().toString().padStart(2,"0")}
+
+// ==================== COUPONS ====================
+var COUPONS={"WELCOME10":.9,"PINGPANG5":.95,"PRO20":.8,"FREESHIP":-1};
+var couponApplied=null,couponDiscount=1;
+
+// ==================== NAVIGATION ====================
+function nav(p,id){page=p;cat="all";searchQ="";couponApplied=null;couponDiscount=1;
+  document.querySelectorAll("#topNav a").forEach(function(a){a.className=a.dataset.p===p?"on":""});
+  document.querySelectorAll(".mn-item").forEach(function(m){m.className=m.dataset.mp===p||(p==="cart"&&m.dataset.mp==="cart")?"mn-item on":"mn-item"});
+  if(p==="shop")renderShop();
+  else if(p==="products")renderProducts();
+  else if(p==="product-detail"&&id)renderProductDetail(id);
+  else if(p==="orders")renderOrders();
+  else if(p==="logistics")renderLogistics();
+  else if(p==="customers")renderCustomers();
+  else if(p==="admin")renderAdmin();
+  window.scrollTo(0,0);
 }
 
-function fmtDate(d){var dt=new Date(d);return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")+" "+String(dt.getHours()).padStart(2,"0")+":"+String(dt.getMinutes()).padStart(2,"0")}
-
-function toast(m,t){t=t||"ok";var e=document.createElement("div");e.className="toast"+(t==="err"?" err":"");e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove()},2000)}
-
-function updateCC(){var cnt=C.reduce(function(s,i){return s+i.q},0);document.getElementById("cc").textContent=cnt}
-
-// RENDER
-function render(){var d=document.getElementById("content");switch(tab){case"shop":d.innerHTML=rShop();break;case"products":d.innerHTML=rProducts();break;case"orders":d.innerHTML=rOrders();break;case"admin":d.innerHTML=rAdmin();break}}
-
-function switchTab(t){tab=t;document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===t)});render();window.scrollTo(0,0)}
-
-function doSearch(){if(tab==="shop"||tab==="products")render()}
-
-// SHOP
-function rCats(){
-var cats=["all"];P.forEach(function(p){if(cats.indexOf(p.c)===-1)cats.push(p.c)});
-var lb={all:"全部",底板:"底板",乒乓球:"乒乓球",球鞋:"球鞋",配件:"配件",器材:"器材"};
-var h='<div class="cats">';
-cats.forEach(function(c){h+='<b class="'+(curCat===c?"on":"")+'" onclick="curCat=\''+c+'\';render()">'+lb[c]+'</b>'});
-h+='</div>';return h
+// ==================== RENDER: SHOP ====================
+function renderShop(){
+  var rev=O.filter(function(o){return o.status!=="cancelled"}).reduce(function(s,o){return s+o.total},0);
+  var pend=O.filter(function(o){return o.status==="pending"}).length;
+  var warn=P.filter(function(p){return p.s<10}).length;
+  var h='';
+  h+='<div class="hero"><h1>'+t("heroTitle")+'</h1><p>'+t("heroDesc")+'</p><div class="btns"><button class="btn btn-gold" onclick="nav(&quot;products&quot;)">🏓 '+t("ctaShop")+'</button><button class="btn btn-out" onclick="nav(&quot;admin&quot;)">📊 '+t("ctaAdmin")+'</button></div></div>';
+  h+='<div class="stats"><div class="stat"><div class="sv">'+fp(rev)+'</div><div class="sl">'+t("revenue")+'</div></div><div class="stat"><div class="sv">'+pend+'</div><div class="sl">'+t("pending")+'</div></div><div class="stat"><div class="sv">'+P.filter(function(p){return p.s>0}).length+'</div><div class="sl">'+t("active")+'</div></div><div class="stat"><div class="sv" style="color:'+(warn>0?'var(--rd)':'var(--t)')+'">'+warn+'</div><div class="sl">'+t("warn")+'</div></div></div>';
+  h+='<div class="sec"><h2>🔥 '+t("featured")+'</h2><div class="pgrid">';
+  P.filter(function(p){return p.f}).forEach(function(p){h+=productCard(p)});
+  h+='</div></div>';
+  h+='<div class="sec"><h2>🆕 '+t("products")+'</h2><div class="pgrid">';
+  P.filter(function(p){return !p.f}).slice(0,4).forEach(function(p){h+=productCard(p)});
+  h+='</div><div style="text-align:center;margin-top:16px"><button class="btn btn-out" onclick="nav(&quot;products&quot;)">'+t("viewDetail")+' →</button></div></div>';
+  document.getElementById("content").innerHTML=h;
 }
 
-function getList(){
-var l=curCat==="all"?P:P.filter(function(p){return p.c===curCat});
-var q=(document.getElementById("search")||{}).value;
-if(q){q=q.trim().toLowerCase();l=l.filter(function(p){return p.n.toLowerCase().indexOf(q)>-1||p.d.toLowerCase().indexOf(q)>-1})}
-return l
+// ==================== PRODUCT CARD ====================
+function productCard(p){
+  var discount=Math.round((1-p.p/p.o)*100);
+  var imgHtml=p.iu?'<img src="'+p.iu+'" alt="'+p.n+'" loading="lazy">':p.i;
+  return '<div class="pcard" onclick="nav(&quot;product-detail&quot;,'+p.id+')"><div class="pimg">'+imgHtml+(p.f?'<span class="ptag">🔥 HOT</span>':'')+(discount>=20?'<span class="phot">-'+discount+'%</span>':'')+'</div><div class="pbd"><h3>'+p.n+'</h3><div class="pdsc">'+p.d.split("|")[0]+'</div><div class="pbrand">'+p.b+'</div><div class="pft"><span class="ppr">'+fp(p.p)+(p.o>p.p?' <s>'+fp(p.o)+'</s>':'')+'</span><button class="padd" onclick="event.stopPropagation();addToCart('+p.id+')">'+t("addToCart")+'</button></div></div></div>';
 }
 
-function pCard(p){
-var tag=p.f?'<div class="tag">推荐</div>':"";
-var low=p.s<30&&p.s>0?'<div class="tag" style="background:#f85149;color:#fff">仅剩'+p.s+'件</div>':"";
-return '<div class="card" onclick="showDetail('+p.id+')"><div class="img">'+p.i+tag+low+'</div><div class="bd"><h3>'+p.n+'</h3><div class="desc">'+p.d+'</div><div class="ft"><div><span class="price">¥'+p.p+'</span><s>¥'+p.o+'</s></div><button class="add" onclick="event.stopPropagation();addCart('+p.id+')">+ 加入</button></div></div></div>'
+// ==================== RENDER: PRODUCTS ====================
+function renderProducts(){
+  var cats=[];P.forEach(function(p){if(cats.indexOf(p.c)===-1)cats.push(p.c)});
+  var h='';
+  h+='<div class="search-bar"><input id="searchInput" placeholder="'+t("search")+'" value="'+searchQ+'" oninput="doSearch()"><select id="catFilter" onchange="doFilter()"><option value="all">'+t("all")+'</option>';
+  cats.forEach(function(c){h+='<option value="'+c+'"'+(cat===c?' selected':'')+'>'+c+'</option>'});
+  h+='</select></div>';
+  var list=P.filter(function(p){
+    var matchCat=cat==="all"||p.c===cat;
+    var matchSearch=!searchQ||p.n.toLowerCase().indexOf(searchQ.toLowerCase())>-1||p.d.toLowerCase().indexOf(searchQ.toLowerCase())>-1||p.b.toLowerCase().indexOf(searchQ.toLowerCase())>-1||(p.tags||"").toLowerCase().indexOf(searchQ.toLowerCase())>-1;
+    return matchCat&&matchSearch;
+  });
+  h+='<div class="pgrid">';
+  if(list.length===0)h+='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🔍</div><p>未找到匹配商品</p></div>';
+  else list.forEach(function(p){h+=productCard(p)});
+  h+='</div>';
+  document.getElementById("content").innerHTML=h;
+}
+function doSearch(){searchQ=document.getElementById("searchInput").value;renderProducts()}
+function doFilter(){cat=document.getElementById("catFilter").value;renderProducts()}
+
+// ==================== RENDER: PRODUCT DETAIL ====================
+function renderProductDetail(id){
+  var p=P.find(function(x){return x.id===id});
+  if(!p){nav("shop");return}
+  var imgHtml=p.iu?'<img src="'+p.iu+'" alt="'+p.n+'">':p.i;
+  var h='<div class="pd-grid"><div class="pd-img">'+imgHtml+'</div><div class="pd-info"><h2>'+p.n+'</h2><div class="pd-brand">🏭 '+p.b+' | '+p.c+'</div><div class="pd-price">'+fp(p.p)+(p.o>p.p?' <s>'+fp(p.o)+'</s>':'')+'</div><div class="pd-desc">'+p.d.replace(/\|/g,"<br>")+'</div><div class="pd-spec">📋 '+p.sp+'</div><div style="color:var(--t3);font-size:12px;margin-bottom:12px">📦 '+t("stock")+': '+(p.s>0?'<span style="color:var(--gr)">'+p.s+'</span>':'<span style="color:var(--rd)">缺货</span>')+'</div><div class="pd-acts"><button class="btn btn-gold" onclick="addToCart('+p.id+')" '+(p.s<=0?'disabled style="opacity:.5"':'')+'>🛒 '+t("addToCart")+'</button><button class="btn btn-out" onclick="nav(&quot;products&quot;)">← '+t("backToShop")+'</button></div></div></div>';
+  document.getElementById("content").innerHTML=h;
 }
 
-function rShop(){
-var h=rCats();
-h+='<div class="grid">';
-var list=getList();
-if(!list.length){h+='<div style="text-align:center;padding:40px;color:var(--t2)">😕 没有找到匹配的商品</div>'}
-else{list.forEach(function(p){h+=pCard(p)})}
-h+='</div>';return h
+// ==================== CART ====================
+function addToCart(id){
+  var p=P.find(function(x){return x.id===id});
+  if(!p||p.s<=0){toast("库存不足","err");return}
+  var ci=C.find(function(x){return x.pid===id});
+  if(ci){if(ci.q<p.s)ci.q++;else{toast("已达库存上限","err");return}}
+  else C.push({pid:id,q:1});
+  save("c");updateCartBadge();toast(p.n+" 已加入购物车");
+}
+function removeFromCart(pid){C=C.filter(function(x){return x.pid!==pid});save("c");updateCartBadge();renderCart()}
+function updateQty(pid,d){
+  var ci=C.find(function(x){return x.pid===pid});
+  if(!ci)return;
+  var p=P.find(function(x){return x.id===pid});
+  ci.q+=d;
+  if(ci.q<1){removeFromCart(pid);return}
+  if(p&&ci.q>p.s){ci.q=p.s;toast("已达库存上限","err")}
+  save("c");renderCart();
+}
+function cartTotal(){return C.reduce(function(s,x){var p=P.find(function(p){return p.id===x.pid});return s+(p?p.p*x.q:0)},0)}
+function updateCartBadge(){var cnt=C.reduce(function(s,x){return s+x.q},0);document.getElementById("cc").textContent=cnt}
+function toggleCart(){renderCart();document.getElementById("cartPanel").classList.toggle("open")}
+
+function renderCart(){
+  var h='';
+  if(C.length===0)h+='<div class="empty" style="padding:40px 10px"><div class="empty-icon">🛒</div><p>'+t("cartEmpty")+'</p></div>';
+  else C.forEach(function(ci){
+    var p=P.find(function(x){return x.id===ci.pid});
+    if(!p)return;
+    h+='<div class="cart-item"><div style="font-size:24px;min-width:32px">'+p.i+'</div><div style="flex:1"><div style="font-weight:600;font-size:13px">'+p.n+'</div><div style="font-size:12px;color:var(--t2)">'+p.b+'</div></div><div class="ci-qty"><button onclick="updateQty('+p.id+',-1)">−</button><span style="min-width:24px;text-align:center">'+ci.q+'</span><button onclick="updateQty('+p.id+',1)">+</button></div><div style="min-width:60px;text-align:right;font-weight:600;color:var(--gc)">'+fp(p.p*ci.q)+'</div><button style="background:none;border:none;color:var(--rd);cursor:pointer;font-size:16px;padding:4px" onclick="removeFromCart('+p.id+')">🗑</button></div>';
+  });
+  document.getElementById("cartItems").innerHTML=h;
+  var total=cartTotal()*couponDiscount;
+  var sumH='';
+  if(C.length>0){
+    sumH+='<div class="coupon-row"><input id="couponInput" placeholder="'+t("couponCode")+'" value="'+(couponApplied||"")+'"><button class="btn btn-sm btn-out" onclick="applyCoupon()">'+t("apply")+'</button></div>';
+    if(couponApplied&&couponDiscount<1)sumH+='<div style="font-size:11px;color:var(--gr);margin-bottom:4px">✅ '+couponApplied+' ('+Math.round((1-couponDiscount)*100)+'% off)</div>';
+    if(couponApplied&&couponDiscount===-1)sumH+='<div style="font-size:11px;color:var(--gr);margin-bottom:4px">✅ '+couponApplied+' (包邮)</div>';
+    sumH+='<div style="font-size:12px;color:var(--t2)">'+t("shipEst")+': '+(couponDiscount===-1?'<span style="color:var(--gr)">免费</span>':'<span style="color:var(--gc)">'+fp(50)+'</span>')+'</div>';
+  }
+  sumH+='<div class="total">'+t("total")+': '+fp(total+(couponDiscount===-1?0:50))+'</div>';
+  if(C.length>0)sumH+='<button class="btn btn-gold" onclick="checkout()">💳 '+t("checkout")+'</button>';
+  document.getElementById("cartSum").innerHTML=sumH;
 }
 
-function showDetail(id){
-var p=P.find(function(x){return x.id===id});if(!p)return;
-var h='<h3>'+p.n+'</h3><div style="text-align:center;font-size:64px;padding:20px;background:linear-gradient(135deg,#1a1a28,#22223a);border-radius:8px;margin-bottom:12px">'+p.i+'</div>';
-h+='<p style="color:var(--t2);font-size:13px">'+p.d+'</p><p style="color:var(--t2);font-size:12px;margin:6px 0">'+p.sp+'</p>';
-h+='<p style="font-size:22px;font-weight:700;color:var(--gc);margin:8px 0">¥'+p.p+' <s style="font-size:14px;color:#666">¥'+p.o+'</s></p>';
-h+='<p style="font-size:12px;color:var(--t2)">库存:'+p.s+' | 品牌:'+p.b+' | 分类:'+p.c+'</p>';
-h+='<div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">关闭</button><button class="btn btn-gold" onclick="addCart('+p.id+');closeModal()">🛒 加入购物车</button></div>';
-openModal(h)
+function applyCoupon(){
+  var code=document.getElementById("couponInput").value.trim().toUpperCase();
+  if(COUPONS[code]!==undefined){couponApplied=code;couponDiscount=COUPONS[code]===-1?-1:COUPONS[code];toast("优惠码已应用！")}
+  else{couponApplied=null;couponDiscount=1;toast("无效优惠码","err")}
+  renderCart();
 }
 
-// CART
-function addCart(id){var p=P.find(function(x){return x.id===id});if(!p||p.s<1){toast("库存不足!","err");return}var ci=C.find(function(x){return x.id===id});if(ci){if(ci.q<p.s)ci.q++}else{C.push({id:id,q:1})}save("c");updateCC();if(document.getElementById("cartPanel").classList.contains("open"))rCartItems();toast(p.n+" 已加入购物车")}
-function rmCart(id){C=C.filter(function(x){return x.id!==id});save("c");updateCC();rCartItems()}
-function chQty(id,q){var ci=C.find(function(x){return x.id===id});if(!ci)return;var p=P.find(function(x){return x.id===id});if(q<1)q=1;if(p&&q>p.s)q=p.s;ci.q=q;save("c");updateCC();rCartItems()}
-function toggleCart(){var p=document.getElementById("cartPanel");p.classList.toggle("open");if(p.classList.contains("open"))rCartItems()}
-
-function rCartItems(){
-var d=document.getElementById("cartItems"),s=document.getElementById("cartSum");
-if(!C.length){d.innerHTML='<div style="text-align:center;padding:40px;color:var(--t2)">购物车为空</div>';s.innerHTML="";return}
-var h="",t=0;
-C.forEach(function(ci){var p=P.find(function(x){return x.id===ci.id});if(!p)return;var sub=p.p*ci.q;t+=sub;
-h+='<div class="cart-item"><div><b>'+p.n+'</b><br><span style="font-size:11px;color:var(--t2)">¥'+p.p+'</span></div><div class="qty"><button onclick="chQty('+p.id+','+(ci.q-1)+')">-</button><span>'+ci.q+'</span><button onclick="chQty('+p.id+','+(ci.q+1)+')">+</button></div><span>¥'+sub+'</span><button style="background:none;border:none;color:#f85149;cursor:pointer;font-size:16px" onclick="rmCart('+p.id+')">✕</button></div>';
-});
-d.innerHTML=h;s.innerHTML='<div style="font-weight:700">合计: <span style="color:var(--gc)">¥'+t.toLocaleString()+'</span></div><button onclick="checkout()">💳 提交订单</button>'
-}
-
-// CHECKOUT
+// ==================== CHECKOUT ====================
 function checkout(){
-if(!C.length){toast("购物车为空!","err");return}
-var t=C.reduce(function(s,i){var p=P.find(function(x){return x.id===i.id});return s+(p?p.p*i.q:0)},0);
-var h='<h3>📝 提交订单</h3><label>姓名</label><input id="coName" placeholder="请输入姓名"><label>电话</label><input id="coPhone" placeholder="请输入电话"><label>地址</label><textarea id="coAddr" placeholder="请输入收货地址"></textarea><label>备注</label><input id="coNote" placeholder="选填">';
-h+='<p style="text-align:right;margin:10px 0;font-size:15px">合计：<b style="color:var(--gc)">¥'+t.toLocaleString()+'</b></p>';
-h+='<div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-gold" onclick="doCheckout()">确认下单</button></div>';
-openModal(h)
+  if(C.length===0){toast(t("cartEmpty"),"err");return}
+  var h='<h2>💳 '+t("checkout")+'</h2>';
+  h+='<div class="f-row"><label>'+t("name")+'</label><input id="coName"></div>';
+  h+='<div class="f-row"><label>'+t("phone")+'</label><input id="coPhone"></div>';
+  h+='<div class="f-row"><label>'+t("addr")+'</label><input id="coAddr"></div>';
+  h+='<div class="f-row"><label>'+t("email")+'</label><input id="coEmail"></div>';
+  h+='<div style="margin:12px 0;padding:12px;background:var(--card2);border-radius:8px;font-size:13px">';
+  var sub=cartTotal()*couponDiscount;
+  h+='<div>'+t("amount")+': <b style="color:var(--gc)">'+fp(sub)+'</b></div>';
+  h+='<div>'+t("shipEst")+': <b style="color:var(--gc)">'+(couponDiscount===-1?'免费':fp(50))+'</b></div>';
+  h+='<div style="border-top:1px solid var(--bor);margin-top:8px;padding-top:8px;font-size:15px">'+t("total")+': <b style="color:var(--gc)">'+fp(sub+(couponDiscount===-1?0:50))+'</b></div>';
+  h+='</div>';
+  h+='<div class="m-acts"><button class="btn btn-out" onclick="closeModal()">'+t("cancel")+'</button><button class="btn btn-gold" onclick="confirmOrder()">✅ '+t("confirm")+'</button></div>';
+  openModal(h);
 }
 
-function doCheckout(){
-var n=document.getElementById("coName").value.trim(),ph=document.getElementById("coPhone").value.trim(),ad=document.getElementById("coAddr").value.trim(),nt=document.getElementById("coNote").value.trim();
-if(!n||!ph){toast("请填写姓名和电话","err");return}
-var items=[],t=0;
-C.forEach(function(ci){var p=P.find(function(x){return x.id===ci.id});if(p&&p.s>=ci.q){p.s-=ci.q;items.push({id:p.id,n:p.n,p:p.p,q:ci.q});t+=p.p*ci.q}});
-if(!items.length){toast("库存不足","err");return}
-var no="P"+Date.now().toString(36).toUpperCase();
-O.push({no:no,name:n,phone:ph,addr:ad,note:nt,total:t,items:items,st:"pending",time:Date.now()});
-C=[];save("o");save("p");save("c");closeModal();updateCC();toast("下单成功！"+no);switchTab("orders")
+function confirmOrder(){
+  var name=document.getElementById("coName").value.trim();
+  var phone=document.getElementById("coPhone").value.trim();
+  var addr=document.getElementById("coAddr").value.trim();
+  var email=document.getElementById("coEmail").value.trim();
+  if(!name||!phone||!addr){toast("请填写姓名、电话和地址","err");return}
+  var cid=CS.findIndex(function(c){return c.phone===phone});
+  if(cid===-1){CS.push({name:name,phone:phone,addr:addr,email:email,orders:0,totalSpent:0,joinDate:new Date().toISOString()});cid=CS.length-1}
+  var sub=cartTotal()*couponDiscount;
+  var ship=couponDiscount===-1?0:50;
+  var o={id:Date.now(),customer:{name:name,phone:phone,addr:addr,email:email},items:C.map(function(ci){
+    var p=P.find(function(x){return x.id===ci.pid});
+    return{pid:ci.pid,name:p?p.n:"",price:p?p.p:0,q:ci.q};
+  }),subtotal:sub,shipping:ship,total:sub+ship,status:"pending",date:new Date().toISOString()};
+  O.push(o);
+  C.forEach(function(ci){var p=P.find(function(x){return x.id===ci.pid});if(p)p.s-=ci.q;if(p&&p.s<0)p.s=0});
+  CS[cid].orders++;CS[cid].totalSpent+=o.total;
+  C=[];couponApplied=null;couponDiscount=1;
+  save("o");save("p");save("cs");save("c");
+  updateCartBadge();closeModal();toggleCart();
+  toast("订单已提交！🎉");
+  nav("orders");
 }
 
-// ORDERS
-function stBadge(s){var m={pending:'<span class="badge badge-pd">待处理</span>',shipping:'<span class="badge badge-sp">配送中</span>',completed:'<span class="badge badge-ok">已完成</span>',cancelled:'<span class="badge badge-xx">已取消</span>'};return m[s]||s}
-
-function showOrder(no){var o=O.find(function(x){return x.no===no});if(!o)return;
-var h='<h3>订单详情 - '+o.no+'</h3><p style="font-size:13px">客户:'+o.name+' | 电话:'+o.phone+'</p><p style="font-size:13px">地址:'+o.addr+'</p><p style="font-size:13px">状态:'+stBadge(o.st)+' | 时间:'+fmtDate(o.time)+'</p>';
-if(o.note)h+='<p style="font-size:13px">备注:'+o.note+'</p>';
-h+='<table class="tbl" style="margin-top:8px"><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th></tr>';
-o.items.forEach(function(i){h+='<tr><td>'+i.n+'</td><td>¥'+i.p+'</td><td>'+i.q+'</td><td>¥'+(i.p*i.q)+'</td></tr>'});
-h+='</table><p style="text-align:right;font-size:16px;font-weight:700;margin-top:8px">合计:<span style="color:var(--gc)">¥'+o.total.toLocaleString()+'</span></p>';
-h+='<div class="btn-row"><button class="btn btn-outline" onclick="chOrderSt(\''+o.no+'\')">下一状态</button><button class="btn btn-gold" onclick="printOrder(\''+o.no+'\');closeModal()">🖨️ 打印</button><button class="btn btn-outline" onclick="closeModal()">关闭</button></div>';
-openModal(h)
+// ==================== RENDER: ORDERS ====================
+function renderOrders(){
+  var h='<div class="sec"><h2>📋 '+t("ordersList")+'</h2>';
+  if(O.length===0){h+='<div class="empty"><div class="empty-icon">📋</div><p>'+t("noOrders")+'</p></div>'}
+  else{
+    h+='<div class="tbl-container"><table class="tbl"><tr><th>'+t("orderNo")+'</th><th>'+t("customer")+'</th><th>'+t("amount")+'</th><th>'+t("status")+'</th><th>'+t("date")+'</th><th>'+t("actions")+'</th></tr>';
+    O.slice().reverse().forEach(function(o){
+      h+='<tr><td>#'+String(o.id).slice(-6)+'</td><td>'+o.customer.name+'</td><td style="color:var(--gc)">'+fp(o.total)+'</td><td>'+statusBadge(o.status)+'</td><td>'+fd(o.date)+'</td><td><button class="btn btn-sm btn-out" onclick="viewOrderDetail('+o.id+')">'+t("viewDetail")+'</button></td></tr>';
+    });
+    h+='</table></div>';
+  }
+  h+='</div>';
+  document.getElementById("content").innerHTML=h;
 }
 
-function chOrderSt(no){var o=O.find(function(x){return x.no===no});if(!o)return;var ss=["pending","shipping","completed","cancelled"],lb=["待处理","配送中","已完成","已取消"],i=ss.indexOf(o.st);i=(i+1)%ss.length;o.st=ss[i];save("o");render();toast("状态:"+lb[i])}
+function viewOrderDetail(id){
+  var o=O.find(function(x){return x.id===id});
+  if(!o)return;
+  var h='<h2>📋 '+t("orderNo")+' #'+String(o.id).slice(-6)+'</h2>';
+  h+='<div style="margin-bottom:8px"><b>'+t("customer")+':</b> '+o.customer.name+' | 📞 '+o.customer.phone+'</div>';
+  h+='<div style="margin-bottom:8px"><b>'+t("addr")+':</b> '+o.customer.addr+'</div>';
+  h+='<div style="margin-bottom:12px"><b>'+t("status")+':</b> '+statusBadge(o.status)+' | '+fd(o.date)+'</div>';
+  h+='<table class="tbl"><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th></tr>';
+  o.items.forEach(function(item){h+='<tr><td>'+item.name+'</td><td>'+fp(item.price)+'</td><td>'+item.q+'</td><td style="color:var(--gc)">'+fp(item.price*item.q)+'</td></tr>'});
+  h+='</table>';
+  h+='<div style="margin-top:12px;text-align:right;font-size:16px">'+t("total")+': <b style="color:var(--gc)">'+fp(o.total)+'</b></div>';
+  h+='<div class="m-acts"><select id="orderStatus" style="padding:8px;border-radius:6px;border:1px solid var(--bor);background:var(--card2);color:var(--t)"><option value="pending"'+("pending"===o.status?" selected":"")+'>⏳ '+ts("pending")+'</option><option value="paid"'+("paid"===o.status?" selected":"")+'>💰 '+ts("paid")+'</option><option value="shipped"'+("shipped"===o.status?" selected":"")+'>📦 '+ts("shipped")+'</option><option value="delivered"'+("delivered"===o.status?" selected":"")+'>✅ '+ts("delivered")+'</option><option value="cancelled"'+("cancelled"===o.status?" selected":"")+'>❌ '+ts("cancelled")+'</option></select>';
+  h+='<button class="btn btn-gold" onclick="updateOrderStatus('+o.id+')">💾 '+t("save")+'</button><button class="btn btn-out" onclick="closeModal()">'+t("cancel")+'</button></div>';
+  openModal(h);
+}
 
-function rOrders(){var ords=O.slice().reverse();if(!ords.length)return '<div style="padding:16px"><h3 style="margin-bottom:12px">📋 我的订单</h3><div style="text-align:center;padding:40px;color:var(--t2)">暂无订单</div></div>';
-var h='<div style="padding:16px"><h3 style="margin-bottom:12px">📋 订单列表</h3><table class="tbl"><tr><th>订单号</th><th>客户</th><th>金额</th><th>状态</th><th>时间</th><th>操作</th></tr>';
-ords.forEach(function(o){h+='<tr><td>'+o.no+'</td><td>'+o.name+'</td><td>¥'+o.total.toLocaleString()+'</td><td>'+stBadge(o.st)+'</td><td>'+fmtDate(o.time)+'</td><td><button class="btn btn-sm btn-outline" onclick="showOrder(\''+o.no+'\')">详情</button> <button class="btn btn-sm btn-outline" onclick="printOrder(\''+o.no+'\')">🖨️</button></td></tr>'});
-h+='</table></div>';return h}
+function updateOrderStatus(id){
+  var o=O.find(function(x){return x.id===id});
+  if(!o)return;
+  o.status=document.getElementById("orderStatus").value;
+  save("o");closeModal();renderOrders();toast("状态已更新");
+}
 
-// PRINT
-function printOrder(no){var o=O.find(function(x){return x.no===no});if(!o)return;var w=window.open("","_blank","width=800,height=600");
-w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>订单-'+no+'</title><style>body{font-family:"Microsoft YaHei",sans-serif;padding:30px;max-width:600px;margin:auto}h1{text-align:center;border-bottom:2px solid #000;padding-bottom:8px}.info{margin:8px 0;font-size:14px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #000;padding:6px 10px;text-align:left;font-size:13px}th{background:#eee}.tt{text-align:right;font-size:16px;font-weight:bold;margin-top:8px}.ft{text-align:center;margin-top:24px;font-size:12px;color:#666}</style></head><body><h1>'+SET.name+'</h1><p class="info">订单号:'+o.no+' | 时间:'+fmtDate(o.time)+'</p><p class="info">客户:'+o.name+' | 电话:'+o.phone+'</p><p class="info">地址:'+o.addr+'</p><table><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th></tr>');
-o.items.forEach(function(i){w.document.write('<tr><td>'+i.n+'</td><td>¥'+i.p+'</td><td>'+i.q+'</td><td>¥'+(i.p*i.q)+'</td></tr>')});
-w.document.write('</table><p class="tt">合计：¥'+o.total.toLocaleString()+'</p>');if(o.note)w.document.write('<p class="info">备注:'+o.note+'</p>');
-w.document.write('<p class="ft">'+(SET.phone?"电话:"+SET.phone+" | ":"")+(SET.wechat?"微信:"+SET.wechat+" | ":"")+SET.addr+'<br>感谢您的购买！</p></body></html>');w.document.close();setTimeout(function(){w.print()},400)}
+function statusBadge(s){
+  var cls=s==="delivered"||s==="paid"?"badge-ok":s==="shipped"?"badge-sp":s==="pending"?"badge-pd":"badge-xx";
+  return '<span class="badge '+cls+'">'+ts(s)+'</span>';
+}
 
-// ADMIN
-function rAdmin(){var rev=O.filter(function(o){return o.st==="completed"}).reduce(function(s,o){return s+o.total},0),pend=O.filter(function(o){return o.st==="pending"}).length,act=P.filter(function(p){return p.s>0}).length,low=P.filter(function(p){return p.s<30&&p.s>0}).length;
-var h='<div class="admin-panel"><h2>📊 商家管理</h2><div class="admin-cards"><div class="admin-card" onclick="switchTab(\'orders\')"><div class="n" style="color:var(--gc)">¥'+rev.toLocaleString()+'</div><div class="l">总营收</div></div><div class="admin-card" onclick="switchTab(\'orders\')"><div class="n" style="color:#d2991d">'+pend+'</div><div class="l">待处理</div></div><div class="admin-card"><div class="n" style="color:var(--ac)">'+act+'</div><div class="l">在售商品</div></div><div class="admin-card"><div class="n" style="color:'+(low>0?"var(--rd)":"var(--gr)")+'">'+low+'</div><div class="l">库存预警</div></div></div>';
-h+='<div class="admin-cards"><div class="admin-card" onclick="openProdForm()"><div class="n">📦</div><div class="l">添加商品</div></div><div class="admin-card" onclick="exportData()"><div class="n">📥</div><div class="l">导出数据</div></div><div class="admin-card" onclick="importData()"><div class="n">📤</div><div class="l">导入备份</div></div><div class="admin-card" onclick="openSettings()"><div class="n">⚙️</div><div class="l">店铺设置</div></div></div>';
-h+='<h3 style="margin:16px 0 8px">📦 商品列表</h3><table class="tbl"><tr><th>名称</th><th>分类</th><th>价格</th><th>库存</th><th>操作</th></tr>';
-P.forEach(function(p){h+='<tr><td>'+p.n+'</td><td>'+p.c+'</td><td>¥'+p.p+'</td><td style="color:'+(p.s<30&&p.s>0?"var(--rd)":"")+'">'+p.s+'</td><td><button class="btn btn-sm btn-outline" onclick="openProdForm('+p.id+')">编辑</button> <button class="btn btn-sm btn-red" onclick="delProd('+p.id+')">删除</button></td></tr>'});
-h+='</table></div>';return h}
+// ==================== RENDER: LOGISTICS ====================
+function renderLogistics(){
+  var ships=[
+    {n:"顺丰速运",d:"国内1-3天",p:"¥15-50",intl:!0},
+    {n:"DHL",d:"国际3-7天",p:"$25-80",intl:!0},
+    {n:"FedEx",d:"国际3-7天",p:"$20-75",intl:!0},
+    {n:"UPS",d:"国际4-8天",p:"$22-70",intl:!0},
+    {n:"EMS",d:"国际7-15天",p:"¥80-200",intl:!0},
+    {n:"中通快递",d:"国内2-4天",p:"¥10-30",intl:!1},
+    {n:"圆通速递",d:"国内2-4天",p:"¥10-30",intl:!1},
+    {n:"韵达快递",d:"国内2-5天",p:"¥8-25",intl:!1},
+    {n:"申通快递",d:"国内2-5天",p:"¥8-25",intl:!1},
+    {n:"京东物流",d:"国内1-2天",p:"¥15-40",intl:!1},
+    {n:"TNT",d:"国际4-8天",p:"$18-65",intl:!0},
+    {n:"USPS",d:"美国3-7天",p:"$10-40",intl:!0},
+    {n:"日本郵便",d:"日本2-5天",p:"¥800-2500",intl:!0},
+    {n:"Royal Mail",d:"英国3-7天",p:"£5-25",intl:!0}
+  ];
+  var h='<div class="sec"><h2>🚚 '+t("logisticsInfo")+'</h2>';
+  h+='<h4 style="color:var(--gc);margin-bottom:8px">🌍 国际物流</h4><div class="ship-grid">';
+  ships.filter(function(s){return s.intl}).forEach(function(s){
+    h+='<div class="ship-card"><div class="sc-name">'+s.n+'</div><div class="sc-info">'+s.d+'</div><div class="sc-price">'+s.p+'</div></div>';
+  });
+  h+='</div>';
+  h+='<h4 style="color:var(--gc);margin:16px 0 8px">🇨🇳 国内物流</h4><div class="ship-grid">';
+  ships.filter(function(s){return !s.intl}).forEach(function(s){
+    h+='<div class="ship-card"><div class="sc-name">'+s.n+'</div><div class="sc-info">'+s.d+'</div><div class="sc-price">'+s.p+'</div></div>';
+  });
+  h+='</div></div>';
+  document.getElementById("content").innerHTML=h;
+}
 
-// PRODUCTS TAB
-function rProducts(){var h=rCats();h+='<div class="admin-panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>📦 商品管理</h3><button class="btn btn-gold btn-sm" onclick="openProdForm()">+ 添加</button></div><table class="tbl"><tr><th>名称</th><th>分类</th><th>价格</th><th>库存</th><th>操作</th></tr>';
-var list=getList();list.forEach(function(p){h+='<tr><td>'+p.n+'</td><td>'+p.c+'</td><td>¥'+p.p+'</td><td style="color:'+(p.s<30&&p.s>0?"var(--rd)":"")+'">'+p.s+'</td><td><button class="btn btn-sm btn-outline" onclick="openProdForm('+p.id+')">编辑</button> <button class="btn btn-sm btn-red" onclick="delProd('+p.id+')">删除</button></td></tr>'});
-h+='</table></div>';return h}
+// ==================== RENDER: CUSTOMERS ====================
+function renderCustomers(){
+  var h='<div class="sec"><h2>👥 '+t("custList")+'</h2>';
+  if(CS.length===0){h+='<div class="empty"><div class="empty-icon">👥</div><p>'+t("noCustomers")+'</p></div>'}
+  else{
+    h+='<div class="tbl-container"><table class="tbl"><tr><th>'+t("name")+'</th><th>'+t("phone")+'</th><th>'+t("email")+'</th><th>'+t("orders")+'</th><th>'+t("amount")+'</th><th>'+t("date")+'</th></tr>';
+    CS.slice().reverse().forEach(function(c){
+      h+='<tr><td>'+c.name+'</td><td>'+c.phone+'</td><td>'+(c.email||"-")+'</td><td>'+c.orders+'</td><td style="color:var(--gc)">'+fp(c.totalSpent||0)+'</td><td>'+fd(c.joinDate)+'</td></tr>';
+    });
+    h+='</table></div>';
+  }
+  h+='</div>';
+  document.getElementById("content").innerHTML=h;
+}
 
-// PRODUCT FORM
-function openProdForm(id){var p=id?P.find(function(x){return x.id===id}):null;var h='<h3>'+(p?"编辑商品":"添加商品")+'</h3>';
-h+='<label>名称</label><input id="pfN" value="'+(p?p.n:"")+'"><label>分类</label><select id="pfC"><option value="底板"'+(p&&p.c==="底板"?" selected":"")+'>底板</option><option value="乒乓球"'+(p&&p.c==="乒乓球"?" selected":"")+'>乒乓球</option><option value="球鞋"'+(p&&p.c==="球鞋"?" selected":"")+'>球鞋</option><option value="配件"'+(p&&p.c==="配件"?" selected":"")+'>配件</option><option value="器材"'+(p&&p.c==="器材"?" selected":"")+'>器材</option></select>';
-h+='<label>品牌</label><input id="pfB" value="'+(p?p.b:"")+'"><label>售价(¥)</label><input id="pfP" type="number" value="'+(p?p.p:99)+'"><label>原价(¥)</label><input id="pfO" type="number" value="'+(p?p.o:129)+'"><label>库存</label><input id="pfS" type="number" value="'+(p?p.s:50)+'"><label>图标(emoji)</label><input id="pfI" value="'+(p?p.i:"📦")+'"><label>描述</label><textarea id="pfD">'+(p?p.d:"")+'</textarea><label>规格</label><input id="pfSp" value="'+(p?p.sp:"")+'"><label>推荐</label><select id="pfF"><option value="1"'+(p&&p.f?" selected":"")+'>是</option><option value="0"'+(p&&!p.f?" selected":"")+'>否</option></select>';
-h+='<div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-gold" onclick="saveProd('+(p?p.id:0)+')">'+(p?"保存":"添加")+'</button></div>';openModal(h)}
+// ==================== RENDER: ADMIN ====================
+function renderAdmin(){
+  var rev=O.filter(function(o){return o.status!=="cancelled"}).reduce(function(s,o){return s+o.total},0);
+  var h='<div class="sec"><h2>📊 '+t("admin")+'</h2>';
+  h+='<div class="stats"><div class="stat"><div class="sv">'+fp(rev)+'</div><div class="sl">'+t("revenue")+'</div></div><div class="stat"><div class="sv">'+O.length+'</div><div class="sl">'+t("orders")+'</div></div><div class="stat"><div class="sv">'+CS.length+'</div><div class="sl">'+t("customers")+'</div></div><div class="stat"><div class="sv">'+P.length+'</div><div class="sl">'+t("products")+'</div></div></div>';
+  h+='<div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap"><button class="btn btn-gold" onclick="renderAddProduct()">➕ '+t("addProd")+'</button><button class="btn btn-out" onclick="exportData()">📤 '+t("export")+'</button><button class="btn btn-out" onclick="importData()">📥 '+t("import")+'</button><button class="btn btn-red" onclick="resetData()">🔄 重置数据</button></div>';
+  var recent=O.slice().reverse().slice(0,10);
+  if(recent.length>0){
+    h+='<h4 style="color:var(--gc);margin-bottom:8px">📋 '+t("ordersList")+'</h4>';
+    h+='<div class="tbl-container"><table class="tbl"><tr><th>'+t("orderNo")+'</th><th>'+t("customer")+'</th><th>'+t("amount")+'</th><th>'+t("status")+'</th><th>'+t("date")+'</th></tr>';
+    recent.forEach(function(o){h+='<tr><td>#'+String(o.id).slice(-6)+'</td><td>'+o.customer.name+'</td><td style="color:var(--gc)">'+fp(o.total)+'</td><td>'+statusBadge(o.status)+'</td><td>'+fd(o.date)+'</td></tr>'});
+    h+='</table></div>';
+  }
+  h+='<h4 style="color:var(--gc);margin:16px 0 8px">⚙️ '+t("settings")+'</h4>';
+  h+='<div class="f-row"><label>店名</label><input id="admName" value="'+SET.name+'"></div>';
+  h+='<div class="f-row"><label>'+t("phone")+'</label><input id="admPhone" value="'+(SET.phone||"")+'"></div>';
+  h+='<div class="f-row"><label>微信</label><input id="admWx" value="'+(SET.wechat||"")+'"></div>';
+  h+='<div class="f-row"><label>'+t("email")+'</label><input id="admEmail" value="'+(SET.email||"")+'"></div>';
+  h+='<div class="f-row"><label>'+t("addr")+'</label><input id="admAddr" value="'+(SET.addr||"")+'"></div>';
+  h+='<div class="m-acts" style="margin-top:8px"><button class="btn btn-gold" onclick="saveSettings()">💾 '+t("save")+'</button></div>';
+  h+='</div>';
+  document.getElementById("content").innerHTML=h;
+}
 
-function saveProd(id){var n=document.getElementById("pfN").value.trim();if(!n){toast("请输入名称","err");return}
-var d={n:n,c:document.getElementById("pfC").value,b:document.getElementById("pfB").value,p:parseInt(document.getElementById("pfP").value)||99,o:parseInt(document.getElementById("pfO").value)||129,s:parseInt(document.getElementById("pfS").value)||0,i:document.getElementById("pfI").value||"📦",d:document.getElementById("pfD").value.trim(),sp:document.getElementById("pfSp").value.trim(),f:document.getElementById("pfF").value==="1"};
-if(id>0){var idx=P.findIndex(function(x){return x.id===id});if(idx>=0){d.id=id;P[idx]=d}}else{d.id=Math.max.apply(null,P.map(function(x){return x.id}).concat([0]))+1;P.push(d)}save("p");closeModal();render();toast(id>0?"商品已更新":"商品已添加")}
-function delProd(id){if(!confirm("确定删除？"))return;P=P.filter(function(x){return x.id!==id});save("p");render();toast("已删除")}
+// ==================== PRODUCT ADD/EDIT ====================
+function renderAddProduct(editId){
+  var p=editId?P.find(function(x){return x.id===editId}):null;
+  var h='<h2>'+(p?'✏️ '+t("edit"):'➕ '+t("addProd"))+'</h2>';
+  h+='<div class="f-row"><label>'+t("name")+'</label><input id="pfN" value="'+(p?p.n:"")+'"></div>';
+  h+='<div class="f-row"><label>'+t("category")+'</label><select id="pfC"><option value="底板"'+(p&&p.c==="底板"?" selected":"")+'>底板</option><option value="乒乓球"'+(p&&p.c==="乒乓球"?" selected":"")+'>乒乓球</option><option value="球鞋"'+(p&&p.c==="球鞋"?" selected":"")+'>球鞋</option><option value="配件"'+(p&&p.c==="配件"?" selected":"")+'>配件</option><option value="器材"'+(p&&p.c==="器材"?" selected":"")+'>器材</option></select></div>';
+  h+='<div class="f-row"><label>'+t("price")+'</label><input id="pfP" type="number" step="0.01" value="'+(p?p.p:"")+'"></div>';
+  h+='<div class="f-row"><label>'+t("origPrice")+'</label><input id="pfO" type="number" step="0.01" value="'+(p?p.o:"")+'"></div>';
+  h+='<div class="f-row"><label>'+t("stock")+'</label><input id="pfS" type="number" value="'+(p?p.s:"")+'"></div>';
+  h+='<div class="f-row"><label>'+t("brand")+'</label><input id="pfB" value="'+(p?p.b:"")+'"></div>';
+  h+='<div class="f-row"><label>Emoji</label><input id="pfI" value="'+(p?p.i:"")+'"></div>';
+  h+='<div class="f-row"><label>图片</label><input id="pfIu" value="'+(p?p.iu:"")+'" readonly style="flex:1"><button class="btn btn-sm btn-out" onclick="pickImg(&quot;product&quot;)" style="flex:0">📷 上传</button></div>';
+  h+='<div class="img-up" id="pfImgPrev" style="height:120px">'+(p&&p.iu?'<img src="'+p.iu+'">':'<span class="ph">预览</span>')+'</div>';
+  h+='<div class="f-row"><label>'+t("desc")+'</label><textarea id="pfD">'+(p?p.d:"")+'</textarea></div>';
+  h+='<div class="f-row"><label>'+t("spec")+'</label><input id="pfSp" value="'+(p?p.sp:"")+'"></div>';
+  h+='<div class="f-row"><label>'+t("tags")+'</label><input id="pfTags" value="'+(p?p.tags:"")+'"></div>';
+  h+='<div class="f-row"><label>'+t("featured")+'</label><input type="checkbox" id="pfF"'+(p&&p.f?" checked":"")+'></div>';
+  h+='<div class="m-acts"><button class="btn btn-out" onclick="closeModal()">'+t("cancel")+'</button>';
+  h+='<button class="btn btn-red" onclick="deleteProduct('+(p?p.id:0)+')" style="'+(p?'':'display:none')+'">🗑 '+t("remove")+'</button>';
+  h+='<button class="btn btn-gold" onclick="saveProduct('+(p?p.id:0)+')">💾 '+t("save")+'</button></div>';
+  openModal(h);
+}
 
-// SETTINGS
-function openSettings(){var h='<h3>⚙️ 店铺设置</h3><label>店铺名称</label><input id="setN" value="'+SET.name+'"><label>联系电话</label><input id="setP" value="'+SET.phone+'"><label>微信号</label><input id="setW" value="'+SET.wechat+'"><label>地址</label><textarea id="setA">'+SET.addr+'</textarea><div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-gold" onclick="saveSet()">保存</button></div>';openModal(h)}
-function saveSet(){SET.name=document.getElementById("setN").value.trim()||"旋转乒乓";SET.phone=document.getElementById("setP").value.trim();SET.wechat=document.getElementById("setW").value.trim();SET.addr=document.getElementById("setA").value.trim();save("set");document.getElementById("storeTitle").textContent="🏓 "+SET.name;closeModal();toast("已保存")}
+function saveProduct(editId){
+  var n=document.getElementById("pfN").value.trim();
+  var pv=parseFloat(document.getElementById("pfP").value)||0;
+  if(!n||pv<=0){toast("请填写名称和价格","err");return}
+  var data={
+    n:n,c:document.getElementById("pfC").value,
+    p:pv,o:parseFloat(document.getElementById("pfO").value)||pv,
+    s:parseInt(document.getElementById("pfS").value)||0,
+    b:document.getElementById("pfB").value.trim(),
+    i:document.getElementById("pfI").value.trim()||"🏓",
+    iu:document.getElementById("pfIu").value.trim(),
+    d:document.getElementById("pfD").value.trim(),
+    sp:document.getElementById("pfSp").value.trim(),
+    tags:document.getElementById("pfTags").value.trim(),
+    f:document.getElementById("pfF").checked
+  };
+  if(editId){var idx=P.findIndex(function(x){return x.id===editId});if(idx>-1){data.id=editId;P[idx]=data}}
+  else{data.id=Math.max.apply(null,P.map(function(x){return x.id}).concat([0]))+1;P.push(data)}
+  save("p");closeModal();nav("admin");toast(editId?"商品已更新":"商品已添加");
+}
 
-// DATA
-function exportData(){var d={p:P,o:O,set:SET},j=JSON.stringify(d,null,2),b=new Blob([j],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="旋转乒乓_备份_"+new Date().toISOString().slice(0,10)+".json";a.click();toast("数据已导出")}
-function importData(){var inp=document.createElement("input");inp.type="file";inp.accept=".json";inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(d.p)P=d.p;if(d.o)O=d.o;if(d.set){SET=d.set;document.getElementById("storeTitle").textContent="🏓 "+SET.name}save("p");save("o");save("set");render();toast("数据已恢复！")}catch(ex){toast("格式错误","err")}};r.readAsText(f)};inp.click()}
+function deleteProduct(id){
+  if(!confirm("确定删除该商品？"))return;
+  P=P.filter(function(x){return x.id!==id});save("p");closeModal();nav("admin");toast("商品已删除");
+}
 
-// MODAL
+// ==================== SETTINGS ====================
+function saveSettings(){
+  SET.name=document.getElementById("admName").value.trim()||SET.name;
+  SET.phone=document.getElementById("admPhone").value.trim();
+  SET.wechat=document.getElementById("admWx").value.trim();
+  SET.email=document.getElementById("admEmail").value.trim();
+  SET.addr=document.getElementById("admAddr").value.trim();
+  save("set");document.getElementById("storeTitle").textContent="🏓 "+SET.name;
+  toast("设置已保存");
+}
+
+// ==================== DATA IMPORT/EXPORT ====================
+function exportData(){
+  var d={products:P,orders:O,customers:CS,settings:SET,exportDate:new Date().toISOString(),version:"4.0"};
+  var b=new Blob([JSON.stringify(d,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(b);
+  a.download=SET.name.replace(/\s/g,"_")+"_backup_"+new Date().toISOString().slice(0,10)+".json";
+  a.click();toast("导出成功");
+}
+
+function importData(){
+  var input=document.createElement("input");input.type="file";input.accept=".json";
+  input.onchange=function(e){
+    var f=e.target.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(ev){
+      try{
+        var d=JSON.parse(ev.target.result);
+        if(d.products)P=d.products;if(d.orders)O=d.orders;
+        if(d.customers)CS=d.customers;
+        if(d.settings){SET=d.settings;document.getElementById("storeTitle").textContent="🏓 "+SET.name}
+        save("p");save("o");save("cs");save("set");nav("admin");toast("导入成功");
+      }catch(err){toast("文件格式错误","err")}
+    };r.readAsText(f);
+  };input.click();
+}
+
+function resetData(){
+  if(!confirm("确定要重置所有数据？此操作不可撤销！"))return;
+  ["pp_p","pp_o","pp_c","pp_cs","pp_set","pp_lang","pp_cur"].forEach(function(k){localStorage.removeItem(k)});
+  location.reload();
+}
+
+// ==================== IMAGE UPLOAD ====================
+var imgTarget="",tempImgData="";
+function pickImg(target){imgTarget=target;tempImgData="";document.getElementById("imgModal").classList.add("show");document.getElementById("imgPrev").innerHTML='<span class="ph">📷 点击上传</span>';document.getElementById("imgUrl").value=""}
+function handleImg(e){var file=e.target.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(ev){tempImgData=ev.target.result;document.getElementById("imgPrev").innerHTML='<img src="'+tempImgData+'" alt="preview">'};reader.readAsDataURL(file)}
+function confirmImg(){if(!tempImgData){var url=document.getElementById("imgUrl").value.trim();if(url)tempImgData=url}if(!tempImgData){toast("请先选择图片或输入URL","err");return}
+  if(imgTarget==="product"){document.getElementById("pfIu").value=tempImgData;document.getElementById("pfImgPrev").innerHTML='<img src="'+tempImgData+'">'}closeImgModal()}
+function closeImgModal(){document.getElementById("imgModal").classList.remove("show");imgTarget="";tempImgData=""}
+
+// ==================== LANGUAGE & CURRENCY ====================
+function switchLang(){
+  lang=lang==="zh"?"en":"zh";
+  sK("lang",lang);
+  document.getElementById("langBtn").textContent=lang==="zh"?"🌐 EN":"🌐 中文";
+  document.getElementById("ftLang").textContent=lang==="zh"?"全球直达 | Worldwide Shipping":"全球直达 | Worldwide Shipping";
+  nav(page);
+}
+
+function switchCur(){
+  cur=document.getElementById("curSel").value;
+  sK("cur",cur);nav(page);
+}
+
+// ==================== MOBILE MENU ====================
+function toggleMobileMenu(){
+  var mn=document.getElementById("mobileNav");
+  mn.style.display=mn.style.display==="none"?"block":"none";
+}
+
+// ==================== MODAL ====================
 function openModal(h){document.getElementById("modalBody").innerHTML=h;document.getElementById("modal").classList.add("show")}
 function closeModal(){document.getElementById("modal").classList.remove("show")}
 
+// ==================== TOAST ====================
+function toast(msg,type){
+  var el=document.createElement("div");
+  el.className="toast toast-"+(type==="err"?"err":"ok");
+  el.textContent=msg;
+  document.body.appendChild(el);
+  setTimeout(function(){el.remove()},3000);
+}
+
+// ==================== INIT ====================
+function init(){
+  document.getElementById("storeTitle").textContent="🏓 "+SET.name;
+  document.getElementById("langBtn").textContent=lang==="zh"?"🌐 EN":"🌐 中文";
+  document.getElementById("curSel").value=cur;
+  updateCartBadge();
+  nav("shop");
+}
 init();
 </script>
 </body>
