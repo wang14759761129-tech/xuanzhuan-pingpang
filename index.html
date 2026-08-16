@@ -82,6 +82,7 @@ body{background:var(--bg);color:var(--t);font:15px/1.6 "Microsoft YaHei","PingFa
 .admin-panel h3{font-size:15px}
 .admin-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}
 .admin-card{background:#1b1b2a;border:1px solid var(--bor);border-radius:8px;padding:14px 10px;text-align:center;cursor:pointer;transition:.15s}
+.admin-card{font-family:inherit;color:inherit}
 .admin-card:hover{border-color:var(--gc)}
 .admin-card .n{font-size:22px;font-weight:700;margin-bottom:4px}
 .admin-card .l{font-size:12px;color:var(--t2)}
@@ -98,9 +99,55 @@ body{background:var(--bg);color:var(--t);font:15px/1.6 "Microsoft YaHei","PingFa
 .pick-result h3{color:var(--gc);font-size:16px;margin-bottom:8px}
 .pick-rec{font-size:14px;line-height:1.8;color:var(--t)}
 .rec-line{background:#232338;border-left:3px solid var(--gc);border-radius:4px;padding:9px 12px;margin:8px 0;font-size:13px;color:var(--t)}
-.pick-note{margin-top:12px;font-size:12px;color:var(--t2);line-height:1.7;border-top:1px dashed var(--bor);padding-top:10px}
-@media(min-width:640px){.modal-overlay{align-items:center;padding:20px}.modal{border-radius:14px;margin:auto}.pick-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){body{padding-bottom:64px}.bar{padding:8px 10px;gap:8px}.bar .logo{font-size:16px}.bar .abtn{padding:7px 10px}.bar input{max-width:100%;padding:7px 10px;font-size:13px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));padding:10px;gap:10px}.card .img{height:110px;font-size:36px}.cats{padding:8px 10px}.cart-item{gap:6px}.tbl{min-width:520px}.admin-panel{margin:0 10px 12px;padding:12px}}
+ .pick-note{margin-top:12px;font-size:12px;color:var(--t2);line-height:1.7;border-top:1px dashed var(--bor);padding-top:10px}
+ .ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(135deg,#1e1e30,#252540);color:var(--t2)}
+ .ph .em{font-size:44px;line-height:1}
+ .ph b{font-size:12px;color:var(--t);font-weight:700}
+ .ph i{font-size:10px;color:#666;font-style:normal}
+ .card .img img{width:100%;height:100%;object-fit:cover;display:block}
+ .card-tag{position:absolute;top:6px;right:6px;background:rgba(212,168,83,.16);color:var(--gc);font-size:10px;padding:2px 7px;border-radius:4px;font-weight:600}
+ .stock-txt{font-size:11px;margin-top:2px}
+ .stock-ok{color:var(--gr)}
+ .stock-low{color:#d2991d}
+ .stock-none{color:var(--rd)}
+ .detail-hero{display:flex;gap:14px;align-items:stretch;margin-bottom:12px}
+ .detail-main-img{width:200px;min-height:200px;flex-shrink:0;border:1px solid var(--bor);border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#1a1a28,#22223a);position:relative}
+ .detail-main-img img{width:100%;height:100%;object-fit:cover;display:block}
+ .detail-info{flex:1;min-width:0}
+ .detail-title{font-size:18px;line-height:1.4}
+ .detail-brand{font-size:12px;color:var(--t2);margin:2px 0 6px}
+ .detail-price{font-size:24px;font-weight:700;color:var(--gc);margin:6px 0}
+ .detail-price s{font-size:13px;color:#666;font-weight:400;margin-left:8px}
+ .tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+ .tag-chip{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;background:rgba(212,168,83,.12);color:var(--gc);border:1px solid rgba(212,168,83,.3)}
+ .thumb-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+ .thumb{width:46px;height:46px;border:1px solid var(--bor);border-radius:6px;overflow:hidden;cursor:pointer;background:#1e1e30}
+ .thumb.on{border-color:var(--gc)}
+ .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+ .spec-tbl{width:100%;border-collapse:collapse;font-size:12px;background:#1b1b2a;border:1px solid var(--bor);border-radius:8px;overflow:hidden;margin:6px 0}
+ .spec-tbl th,.spec-tbl td{padding:7px 10px;border-bottom:1px solid var(--bor);text-align:left}
+ .spec-tbl th{width:110px;color:var(--t2);font-weight:600;background:#1e1e2e;white-space:nowrap}
+ .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+ .info-cell{background:#1b1b2a;border:1px solid var(--bor);border-radius:8px;padding:10px}
+ .info-cell b{display:block;font-size:11px;color:var(--t2);margin-bottom:4px}
+ .info-cell span{font-size:12px;line-height:1.6;word-break:break-all}
+ .detail-sec{margin:12px 0;padding:12px;background:#1b1b2a;border:1px solid var(--bor);border-radius:8px}
+ .detail-sec h4{font-size:13px;margin-bottom:6px;color:var(--gc)}
+ .detail-sec p,.detail-sec div{font-size:12px;color:var(--t2);line-height:1.8;white-space:pre-line}
+ .buyers-note{border:1px dashed #5a5a6a;border-radius:8px;padding:14px;text-align:center;color:var(--t2);font-size:12px;margin-top:12px}
+ .buyers-note b{display:block;font-size:13px;color:var(--t);margin-bottom:4px}
+ .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+ .filters select,.filters input{flex:1;min-width:120px;padding:8px 10px;border-radius:8px;border:1px solid var(--bor);background:#1e1e30;color:var(--t);font-size:13px;outline:none;font-family:inherit}
+ .admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+ .admin-top h2{font-size:18px}
+ .low-list{margin:10px 0}
+ .low-item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:rgba(248,81,73,.07);border:1px solid rgba(248,81,73,.25);border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:12px}
+ .low-item b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+ .form-grid label{grid-column:1/-1}
+ @media(max-width:600px){.form-grid{grid-template-columns:1fr}.detail-hero{flex-direction:column}.detail-main-img{width:100%;min-height:200px}}
+ @media(min-width:640px){.modal-overlay{align-items:center;padding:20px}.modal{border-radius:14px;margin:auto}.pick-grid{grid-template-columns:repeat(3,1fr)}}
+ @media(max-width:600px){body{padding-bottom:64px}.bar{padding:8px 10px;gap:8px}.bar .logo{font-size:16px}.bar .abtn{padding:7px 10px}.bar input{max-width:100%;padding:7px 10px;font-size:13px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));padding:10px;gap:10px}.card .img{height:110px;font-size:36px}.cats{padding:8px 10px}.cart-item{gap:6px}.tbl{min-width:520px}.admin-panel{margin:0 10px 12px;padding:12px}}
 </style>
 
 </head>
@@ -125,26 +172,63 @@ body{background:var(--bg);color:var(--t);font:15px/1.6 "Microsoft YaHei","PingFa
 
 <script>
 // DATA
-var P=[{id:1,n:"专业碳纤维球拍",c:"底板",p:299,o:399,s:50,i:"🏓",d:"5木2碳结构，速度快旋转强，适合进攻型打法",sp:"重量:85g±3g | 层数:5+2 | 拍柄:FL",b:"蝴蝶",f:!0},{id:2,n:"训练级纯木球拍",c:"底板",p:129,o:169,s:80,i:"🏸",d:"7层纯木，手感柔和控球好，适合初学者到中级",sp:"重量:80g±3g | 层数:7 | 拍柄:CS",b:"斯蒂卡",f:!1},{id:3,n:"三星比赛用球10只装",c:"乒乓球",p:59,o:69,s:200,i:"🏓",d:"ITTF认证比赛用球，弹性均匀耐打",sp:"星级:三星 | 数量:10只 | 颜色:白",b:"双鱼",f:!0},{id:4,n:"一星训练球100只装",c:"乒乓球",p:89,o:99,s:150,i:"⚪",d:"高性价比训练球，弹跳稳定，适合多球训练",sp:"星级:一星 | 数量:100只",b:"红双喜",f:!1},{id:5,n:"防滑乒乓球鞋",c:"球鞋",p:189,o:239,s:40,i:"👟",d:"透气网面+橡胶大底，抓地力强，快速移动不滑",sp:"尺码:36-44 | 颜色:黑/白",b:"李宁",f:!1},{id:6,n:"专业球拍套",c:"配件",p:49,o:59,s:100,i:"🎓",d:"加厚防护，可放2支球拍+3颗球",sp:"容量:2拍+球 | 材质:牛津布",b:"旋转乒乓",f:!1},{id:7,n:"运动速干毛巾",c:"配件",p:39,o:49,s:120,i:"🧣",d:"冷感面料快速吸汗，运动必备",sp:"尺寸:80x40cm | 材质:冷感纤维",b:"旋转乒乓",f:!0},{id:8,n:"乒乓球训练器套装",c:"配件",p:128,o:168,s:30,i:"🎾",d:"发球机+集球网套装，高效训练",sp:"含:发球机x1+集球网x1+球x50",b:"旋转乒乓",f:!1},{id:9,n:"防滑手柄胶带3卷装",c:"配件",p:25,o:35,s:200,i:"🎀",d:"吸汗防滑，握感舒适",sp:"数量:3卷 | 颜色:随机",b:"旋转乒乓",f:!1},{id:10,n:"折叠式裁判椅",c:"器材",p:258,o:298,s:20,i:"🪑",d:"轻便折叠，高度可调，裁判必备",sp:"高度:可调 | 承重:150kg",b:"旋转乒乓",f:!1}];
+var SHIP_D="厦门发出，现货1-3个工作日内发货；具体运费和时效请以店铺客服确认为准。";
+var AFTER_D="签收后7天内可联系客服处理退换问题；需保持商品完好，具体以客服确认为准。";
+var P=[
+{id:1,n:"专业碳纤维球拍",c:"底板",p:299,o:399,s:50,i:"🏓",d:"5木2碳结构，速度快旋转强，适合进攻型打法",b:"蝴蝶",f:!0,status:"on",model:"型号待确认",warn:10,sp:"结构:5木2碳 | 重量:85g±3g | 层数:5+2 | 拍柄:FL",fit:"进阶、进攻型打法",play:"快攻结合弧圈",budget:"约300-450元",detail:"5木2碳结构，速度快旋转强，适合进攻型打法；重心均衡，正反手转换灵活，建议搭配中硬反胶使用。",ship:SHIP_D,after:AFTER_D,tags:["推荐"]},
+{id:2,n:"训练级纯木球拍",c:"底板",p:129,o:169,s:80,i:"🏸",d:"7层纯木，手感柔和控球好，适合初学者到中级",b:"斯蒂卡",f:!1,status:"on",model:"型号待确认",warn:15,sp:"结构:7层纯木 | 重量:80g±3g | 拍柄:CS",fit:"初学者到中级",play:"控制稳定",budget:"约130-200元",detail:"7层纯木，手感柔和控球好，适合初学者到中级；上台率高，容错好。",ship:SHIP_D,after:AFTER_D,tags:[]},
+{id:3,n:"三星比赛用球10只装",c:"乒乓球",p:59,o:69,s:200,i:"🏓",d:"ITTF认证比赛用球，弹性均匀耐打",b:"双鱼",f:!0,status:"on",model:"型号待确认",warn:50,sp:"星级:三星 | 数量:10只 | 颜色:白",fit:"比赛与训练通用",play:"通用",budget:"约60-80元",detail:"ITTF认证比赛用球，弹性均匀耐打；适合比赛和日常多球训练。",ship:SHIP_D,after:AFTER_D,tags:["推荐"]},
+{id:4,n:"一星训练球100只装",c:"乒乓球",p:89,o:99,s:150,i:"⚪",d:"高性价比训练球，弹跳稳定，适合多球训练",b:"红双喜",f:!1,status:"on",model:"型号待确认",warn:50,sp:"星级:一星 | 数量:100只 | 颜色:白",fit:"多球训练",play:"通用",budget:"约90-120元",detail:"高性价比训练球，弹跳稳定，适合多球训练和日常练习。",ship:SHIP_D,after:AFTER_D,tags:[]},
+{id:5,n:"防滑乒乓球鞋",c:"球鞋",p:189,o:239,s:40,i:"👟",d:"透气网面+橡胶大底，抓地力强，快速移动不滑",b:"李宁",f:!1,status:"on",model:"型号待确认",warn:8,sp:"尺码:36-44 | 颜色:黑/白",fit:"入门到进阶",play:"全面型",budget:"约190-260元",detail:"透气网面+橡胶大底，抓地力强，快速移动不滑；尺码和库存请以客服确认为准。",ship:SHIP_D,after:AFTER_D,tags:[]},
+{id:6,n:"专业球拍套",c:"配件",p:49,o:59,s:100,i:"🎓",d:"加厚防护，可放2支球拍+3颗球",b:"旋转乒乓",f:!1,status:"on",model:"型号待确认",warn:20,sp:"容量:2拍+球 | 材质:牛津布",fit:"通用",play:"通用",budget:"约50-80元",detail:"加厚防护，可放2支球拍+3颗球；日常携带方便。",ship:SHIP_D,after:AFTER_D,tags:[]},
+{id:7,n:"运动速干毛巾",c:"配件",p:39,o:49,s:120,i:"🧣",d:"冷感面料快速吸汗，运动必备",b:"旋转乒乓",f:!0,status:"on",model:"型号待确认",warn:20,sp:"尺寸:80x40cm | 材质:冷感纤维",fit:"通用",play:"通用",budget:"约40-60元",detail:"冷感面料快速吸汗，运动必备；颜色以实物和客服确认为准。",ship:SHIP_D,after:AFTER_D,tags:["推荐"]},
+{id:8,n:"乒乓球训练器套装",c:"训练器材",p:128,o:168,s:30,i:"🎾",d:"发球机+集球网套装，高效训练",b:"旋转乒乓",f:!1,status:"on",model:"型号待确认",warn:5,sp:"套装:发球机x1+集球网x1+球x50",fit:"入门训练",play:"多球练习",budget:"约130-180元",detail:"发球机+集球网套装，高效训练；配件清单以客服确认为准。",ship:SHIP_D,after:AFTER_D,tags:[]},
+{id:9,n:"防滑手柄胶带3卷装",c:"配件",p:25,o:35,s:200,i:"🎀",d:"吸汗防滑，握感舒适",b:"旋转乒乓",f:!1,status:"on",model:"型号待确认",warn:50,sp:"数量:3卷 | 颜色:随机",fit:"通用",play:"通用",budget:"约25-40元",detail:"吸汗防滑，握感舒适；颜色随机，以实物为准。",ship:SHIP_D,after:AFTER_D,tags:[]},
+{id:10,n:"折叠式裁判椅",c:"训练器材",p:258,o:298,s:20,i:"🪑",d:"轻便折叠，高度可调，裁判必备",b:"旋转乒乓",f:!1,status:"on",model:"型号待确认",warn:5,sp:"高度:可调 | 承重:150kg",fit:"裁判与训练",play:"通用",budget:"约260-320元",detail:"轻便折叠，高度可调，裁判必备；承重参数为设计参考。",ship:SHIP_D,after:AFTER_D,tags:[]},
+{id:11,n:"反胶套胶（型号待确认）",c:"套胶",p:99,o:129,s:0,i:"🌀",d:"套胶占位，待录入真实品牌型号与参数",b:"待确认",f:!1,status:"draft",model:"型号待确认",warn:10,sp:"类型:反胶 | 厚度:待确认 | 硬度:待确认",fit:"待确认",play:"待确认",budget:"待确认",detail:"该商品为系统草稿，用于演示套胶分类；请在后台补充真实型号、参数与图片后上架。",ship:SHIP_D,after:AFTER_D,tags:[]},
+{id:12,n:"成品拍（型号待确认）",c:"成品拍",p:199,o:259,s:0,i:"🏓",d:"成品拍占位，待录入真实品牌型号与参数",b:"待确认",f:!1,status:"draft",model:"型号待确认",warn:10,sp:"类型:成品拍 | 拍柄:待确认 | 重量:待确认",fit:"待确认",play:"待确认",budget:"待确认",detail:"该商品为系统草稿，用于演示成品拍分类；请在后台补充真实型号、参数与图片后上架。",ship:SHIP_D,after:AFTER_D,tags:[]},
+{id:13,n:"乒乓球运动服（型号待确认）",c:"服饰",p:129,o:169,s:0,i:"👕",d:"运动服饰占位，待录入真实品牌型号与尺码表",b:"待确认",f:!1,status:"draft",model:"型号待确认",warn:10,sp:"尺码:待确认 | 材质:待确认",fit:"待确认",play:"通用",budget:"待确认",detail:"该商品为系统草稿，用于演示服饰分类；请在后台补充真实型号、尺码表与图片后上架。",ship:SHIP_D,after:AFTER_D,tags:[]}
+];
 var O=[],C=[],tab="shop",curCat="all",SET={name:"旋转乒乓",phone:"",wechat:"",addr:""};
+var ADMIN_ON=0,ADMIN_PW="xuanzhuan2026",admCat="all",admBrand="all",admSt="all",admQ="",INQ_ITEMS=[],INQ_FROM_CART=!1;
 
 function gK(k,d){try{var v=localStorage.getItem("pp_"+k);return v?JSON.parse(v):d}catch(e){return d}}
 function sK(k,v){try{localStorage.setItem("pp_"+k,JSON.stringify(v))}catch(e){}}
 function save(k){sK(k,k==="p"?P:k==="o"?O:k==="c"?C:SET)}
 
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function parseSpecs(sp){if(!sp)return[];return String(sp).split("|").map(function(x){x=x.trim();var i=x.indexOf(":");if(i<0)i=x.indexOf(String.fromCharCode(65306));return i>-1?{k:x.slice(0,i).trim(),v:x.slice(i+1).trim()}:{k:x,v:""}}).filter(function(x){return x.k||x.v})}
+function normProd(x){
+x=x||{};var p={id:x.id||0,n:x.n||x.name||"未命名商品",c:x.c||x.cat||"底板",p:x.p!==undefined?x.p:(x.price!==undefined?x.price:0),o:x.o!==undefined?x.o:(x.orig!==undefined?x.orig:Math.round((x.price!==undefined?x.price:0)*1.2)),s:x.s!==undefined?x.s:(x.stock!==undefined?x.stock:0),i:x.i||x.img||"📦",d:x.d||x.desc||"",b:x.b||x.brand||"",f:!!x.f,status:x.status||"on",model:x.model||"",warn:x.warn!==undefined?x.warn:30,sp:x.sp||"",imgs:x.imgs||[],params:x.params||[],fit:x.fit||"",play:x.play||"",budget:x.budget||"",detail:x.detail||x.d||x.n||"",ship:x.ship||SHIP_D,after:x.after||AFTER_D,tags:x.tags||[]};
+if(p.c==="器材")p.c="训练器材";
+if(p.sp&&!p.params.length)p.params=parseSpecs(p.sp);
+if(!p.imgs.length&&p.i)p.imgs=[p.i];
+if(p.tags.indexOf("推荐")>-1)p.f=!0;
+return p;
+}
+function normInq(o){o=o||{};return{no:o.no||("ZX"+Date.now().toString(36).toUpperCase()),name:o.name||"",phone:o.phone||"",addr:o.addr||"",note:o.note||"",log:o.log||o.logistics||"先咨询客服",total:o.total||0,items:o.items||[],st:o.st||"pending",time:o.time||Date.now()}}
 function migrateData(){
-var raw=gK("p",P),cart=gK("c",C),oldCart=gK("cart",null);
-if(raw&&raw.length&&raw[0]&&raw[0].name!==undefined){P=raw.map(function(x){return{id:x.id,n:x.name,c:x.cat||"底板",p:x.price,o:x.orig||Math.round(x.price*1.2),s:x.stock,i:x.img||"🏓",d:x.desc||"",sp:x.specs||"",b:x.brand||"",f:!!x.feat}});sK("p",P)}
+var raw=gK("p",null),cart=gK("c",null),oldCart=gK("cart",null);
+if(raw&&raw.length){P=raw.map(normProd)}else{P=P.map(normProd)}
+sK("p",P);
+O=(gK("o",null)||O).map(normInq);sK("o",O);
 if(cart&&cart.length){C=cart.map(function(x){return{id:x.id,q:(x.q!==undefined?x.q:(x.qty||1))}});sK("c",C)}
-if((!cart||!cart.length)&&oldCart&&oldCart.length){C=oldCart.map(function(x){return{id:x.id,q:x.qty||1}});sK("c",C)}
+else if((!cart||!cart.length)&&oldCart&&oldCart.length){C=oldCart.map(function(x){return{id:x.id,q:x.qty||1}});sK("c",C)}
+C=C.filter(function(ci){return P.some(function(p){return p.id===ci.id&&p.status==="on"})});sK("c",C);
 }
 
 function init(){
-P=gK("p",P);O=gK("o",O);C=gK("c",C);SET=gK("set",SET);
+P=gK("p",P);O=gK("o",O);C=gK("c",C);SET=gK("set",SET);ADMIN_PW=gK("apw",ADMIN_PW);
 migrateData();
 document.getElementById("storeTitle").textContent="🏓 "+SET.name;
 render();updateCC();
 document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeModal()});
+window.addEventListener("storage",function(e){
+if(e.key==="pp_p"){P=gK("p",P).map(normProd);C=C.filter(function(ci){return P.some(function(p){return p.id===ci.id&&p.status==="on"})});render();updateCC()}
+if(e.key==="pp_o"){O=gK("o",O).map(normInq);if(tab==="orders"||tab==="admin")render()}
+if(e.key==="pp_c"){C=gK("c",C);updateCC();if(document.getElementById("cartPanel").classList.contains("open"))rCartItems()}
+});
+if(location.hash==="#admin"||/admin=1/.test(location.search)){setTimeout(function(){ADMIN_ON?switchTab("admin"):enterAdmin()},100)}
 }
 
 function fmtDate(d){var dt=new Date(d);return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")+" "+String(dt.getHours()).padStart(2,"0")+":"+String(dt.getMinutes()).padStart(2,"0")}
@@ -161,48 +245,71 @@ function switchTab(t){tab=t;document.querySelectorAll(".tabs button").forEach(fu
 function doSearch(){if(tab==="shop"||tab==="products")render()}
 
 // SHOP
+var CATS=["底板","套胶","成品拍","乒乓球","球鞋","服饰","配件","训练器材"];
 function rCats(){
-var cats=["all"];P.forEach(function(p){if(cats.indexOf(p.c)===-1)cats.push(p.c)});
-var lb={all:"全部",底板:"底板",乒乓球:"乒乓球",球鞋:"球鞋",配件:"配件",器材:"器材"};
-var h='<div class="cats">';
-cats.forEach(function(c){h+='<b class="'+(curCat===c?"on":"")+'" onclick="curCat=\''+c+'\';render()">'+lb[c]+'</b>'});
+var h='<div class="cats"><b class="'+(curCat==="all"?"on":"")+'" onclick="curCat=\'all\';render()">全部</b>';
+CATS.forEach(function(c){h+='<b class="'+(curCat===c?"on":"")+'" onclick="curCat=\''+c+'\';render()">'+c+'</b>'});
 h+='</div>';return h
 }
-
 function getList(){
-var l=curCat==="all"?P:P.filter(function(p){return p.c===curCat});
+var l=P.filter(function(p){return p.status==="on"&&(curCat==="all"||p.c===curCat)});
 var q=(document.getElementById("search")||{}).value;
-if(q){q=q.trim().toLowerCase();l=l.filter(function(p){return p.n.toLowerCase().indexOf(q)>-1||p.d.toLowerCase().indexOf(q)>-1})}
+if(q){q=q.trim().toLowerCase();l=l.filter(function(p){var hay=(p.n+" "+p.b+" "+p.model+" "+p.d+" "+p.sp+" "+(p.tags||[]).join(" ")+" "+p.fit+" "+p.play).toLowerCase();return hay.indexOf(q)>-1})}
 return l
 }
-
-function pCard(p){
-var tag=p.f?'<div class="tag">推荐</div>':"";
-var low=p.s<30&&p.s>0?'<div class="tag" style="background:#f85149;color:#fff">仅剩'+p.s+'件</div>':"";
-return '<div class="card" onclick="showDetail('+p.id+')"><div class="img">'+p.i+tag+low+'</div><div class="bd"><h3>'+p.n+'</h3><div class="desc">'+p.d+'</div><div class="ft"><div><span class="price">¥'+p.p+'</span><s>¥'+p.o+'</s></div><button class="add" onclick="event.stopPropagation();addCart('+p.id+')">+ 加入</button></div></div></div>'
+function pImg(p){
+var u=p.img||"";
+if(/^(https?:|data:)/i.test(u))return '<img src="'+esc(u)+'" alt="'+esc(p.n)+'">';
+return '<div class="ph"><span class="em">'+esc(p.i||"📦")+'</span><b>'+esc(p.b||"旋转乒乓")+'</b><i>实拍图待上传</i></div>'
 }
-
-function rShop(){
-var h=rCats();
-h+='<div class="grid">';
+function stockTxt(p){
+if(p.s<1)return '<div class="stock-txt stock-none">补货中</div>';
+if(p.s<=p.warn)return '<div class="stock-txt stock-low">仅剩'+p.s+'件</div>';
+return '<div class="stock-txt stock-ok">现货充足</div>'
+}
+function pCard(p){
+var tag=(p.tags||[]).slice(0,2).map(function(t){return'<div class="tag" style="background:rgba(88,166,255,.16);color:var(--ac)">'+esc(t)+'</div>'}).join("");
+var low=p.s>0&&p.s<=p.warn?'<div class="tag" style="background:#f85149;color:#fff">仅剩'+p.s+'件</div>':(p.s<1?'<div class="tag" style="background:#666;color:#fff">补货中</div>':"");
+var add=p.s>0?'<button class="add" onclick="event.stopPropagation();addCart('+p.id+')">+ 加入</button>':'<button class="add" style="background:#444;color:#ccc;cursor:not-allowed" disabled>补货中</button>';
+return '<div class="card" onclick="showDetail('+p.id+')"><div class="img">'+pImg(p)+tag+low+'</div><div class="bd"><h3>'+esc(p.n)+'</h3><div class="desc">'+esc(p.d)+'</div>'+stockTxt(p)+'<div class="ft"><div><span class="price">¥'+p.p+'</span><s>¥'+p.o+'</s></div>'+add+'</div></div></div>'
+}
+function rGrid(){
+var h='<div class="grid">';
 var list=getList();
 if(!list.length){h+='<div style="text-align:center;padding:40px;color:var(--t2)">😕 没有找到匹配的商品</div>'}
 else{list.forEach(function(p){h+=pCard(p)})}
 h+='</div>';return h
 }
-
+function rShop(){return rCats()+rGrid()}
+function rProducts(){return '<div style="padding:12px 16px 4px"><h3 style="font-size:16px">📦 全部商品</h3><p style="font-size:12px;color:var(--t2)">仅展示已上架商品，草稿与已下架商品不会出现在顾客端。</p></div>'+rCats()+rGrid()}
 function showDetail(id){
 var p=P.find(function(x){return x.id===id});if(!p)return;
-var h='<h3>'+p.n+'</h3><div style="text-align:center;font-size:64px;padding:20px;background:linear-gradient(135deg,#1a1a28,#22223a);border-radius:8px;margin-bottom:12px">'+p.i+'</div>';
-h+='<p style="color:var(--t2);font-size:13px">'+p.d+'</p><p style="color:var(--t2);font-size:12px;margin:6px 0">'+p.sp+'</p>';
-h+='<p style="font-size:22px;font-weight:700;color:var(--gc);margin:8px 0">¥'+p.p+' <s style="font-size:14px;color:#666">¥'+p.o+'</s></p>';
-h+='<p style="font-size:12px;color:var(--t2)">库存:'+p.s+' | 品牌:'+p.b+' | 分类:'+p.c+'</p>';
+var imgs=(p.imgs&&p.imgs.length?p.imgs:[p.img||p.i||"📦"]);
+var hero='<div class="detail-hero"><div class="detail-main-img">'+pImg(p)+'</div><div class="detail-info">';
+hero+='<div class="detail-title">'+esc(p.n)+'</div><div class="detail-brand">品牌：'+esc(p.b||"—")+' | 型号：'+esc(p.model||"—")+' | 分类：'+esc(p.c)+'</div>';
+hero+='<div class="detail-price">¥'+p.p+'<s>¥'+p.o+'</s></div>'+stockTxt(p);
+hero+='<div class="tag-row">'+(p.tags||[]).map(function(t){return'<span class="tag-chip">'+esc(t)+'</span>'}).join('')+'</div>';
+hero+='<div class="btn-row" style="justify-content:flex-start"><button class="btn btn-gold" onclick="addCart('+p.id+');closeModal()">🛒 加入购物车</button><button class="btn btn-outline" onclick="askProduct('+p.id+')">💬 咨询这件商品</button></div>';
+hero+='</div></div>';
+var thumbs=imgs.length>1?'<div class="thumb-row">'+imgs.map(function(u,i){return'<div class="thumb'+(i===0?' on':'')+'" onclick="setMainImg(this,\''+esc(u)+'\')">'+(/^(https?:|data:)/i.test(u)?'<img src="'+esc(u)+'">':'<span style="font-size:18px">'+esc(u)+'</span>')+'</div>'}).join('')+'</div>':"";
+var params=p.params&&p.params.length?'<table class="spec-tbl">'+p.params.map(function(x){return'<tr><th>'+esc(x.k)+'</th><td>'+esc(x.v)+'</td></tr>'}).join('')+'</table>':'<p style="color:var(--t2);font-size:12px">核心参数待商家补充</p>';
+var info='<div class="info-grid"><div class="info-cell"><b>适合人群</b><span>'+esc(p.fit||"—")+'</span></div><div class="info-cell"><b>打法</b><span>'+esc(p.play||"—")+'</span></div><div class="info-cell"><b>预算建议</b><span>'+esc(p.budget||"—")+'</span></div></div>';
+var h='<h3>'+esc(p.n)+'</h3>'+hero+thumbs;
+h+='<div class="detail-sec"><h4>核心参数</h4>'+params+'</div>'+info;
+h+='<div class="detail-sec"><h4>商品详情</h4><p>'+esc(p.detail||p.d)+'</p></div>';
+h+='<div class="detail-sec"><h4>发货说明</h4><p>'+esc(p.ship||SHIP_D)+'</p></div>';
+h+='<div class="detail-sec"><h4>售后说明</h4><p>'+esc(p.after||AFTER_D)+'</p></div>';
+h+='<div class="buyers-note"><b>🖼 真实买家秀</b>真实买家秀即将上线，欢迎先咨询客服了解实拍与到手反馈。</div>';
 h+='<div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">关闭</button><button class="btn btn-gold" onclick="addCart('+p.id+');closeModal()">🛒 加入购物车</button></div>';
 openModal(h)
 }
+function setMainImg(el,src){
+var box=el.closest?el.closest(".modal"):null;if(!box)return;
+var hero=box.querySelector(".detail-main-img");if(hero){if(/^(https?:|data:)/i.test(src))hero.innerHTML='<img src="'+esc(src)+'">';else hero.innerHTML='<div class="ph"><span class="em" style="font-size:44px">'+esc(src)+'</span><b>实拍图待上传</b></div>';box.querySelectorAll(".thumb").forEach(function(t){t.classList.toggle("on",t===el)})}
+}
 
 // CART
-function addCart(id){var p=P.find(function(x){return x.id===id});if(!p||p.s<1){toast("库存不足!","err");return}var ci=C.find(function(x){return x.id===id});if(ci){if(ci.q<p.s)ci.q++}else{C.push({id:id,q:1})}save("c");updateCC();if(document.getElementById("cartPanel").classList.contains("open"))rCartItems();toast(p.n+" 已加入购物车")}
+function addCart(id){var p=P.find(function(x){return x.id===id});if(!p||p.status!=="on"||p.s<1){toast("该商品暂不可加入","err");return}var ci=C.find(function(x){return x.id===id});if(ci){if(ci.q<p.s)ci.q++}else{C.push({id:id,q:1})}save("c");updateCC();if(document.getElementById("cartPanel").classList.contains("open"))rCartItems();toast(p.n+" 已加入购物车")}
 function rmCart(id){C=C.filter(function(x){return x.id!==id});save("c");updateCC();rCartItems()}
 function chQty(id,q){var ci=C.find(function(x){return x.id===id});if(!ci)return;var p=P.find(function(x){return x.id===id});if(q<1)q=1;if(p&&q>p.s)q=p.s;ci.q=q;save("c");updateCC();rCartItems()}
 function toggleCart(){var p=document.getElementById("cartPanel");p.classList.toggle("open");if(p.classList.contains("open"))rCartItems()}
@@ -220,29 +327,39 @@ d.innerHTML=h;s.innerHTML='<div style="font-weight:700">参考合计: <span styl
 // CHECKOUT
 function checkout(){
 if(!C.length){toast("购物车为空!","err");return}
-var t=C.reduce(function(s,i){var p=P.find(function(x){return x.id===i.id});return s+(p?p.p*i.q:0)},0);
-var h='<h3>📝 提交购买咨询</h3><div class="notice">本页仅用于提交购买咨询，不会生成真实订单，也不会扣减库存。最终库存、价格、物流和付款请以店铺客服确认为准。</div><label>姓名</label><input id="coName" placeholder="请输入姓名"><label>电话</label><input id="coPhone" placeholder="请输入电话"><label>地址</label><textarea id="coAddr" placeholder="用于估算物流，最终以客服确认为准"></textarea><label>备注</label><input id="coNote" placeholder="选填">';
+var items=[],t=0;
+C.forEach(function(ci){var p=P.find(function(x){return x.id===ci.id});if(p&&p.status==="on"){items.push({id:p.id,n:p.n,p:p.p,q:ci.q});t+=p.p*ci.q}});
+if(!items.length){toast("购物车中没有可咨询商品","err");return}
+INQ_ITEMS=items;INQ_FROM_CART=!0;openInquiry(t)
+}
+function askProduct(id){var p=P.find(function(x){return x.id===id});if(!p||p.status!=="on"){toast("该商品暂不可咨询","err");return}INQ_ITEMS=[{id:p.id,n:p.n,p:p.p,q:1}];INQ_FROM_CART=!1;openInquiry(p.p)}
+function openInquiry(t){
+var h='<h3>📝 提交购买咨询</h3><div class="notice">本页仅用于提交购买咨询，不会生成真实订单，不会在线收款，也不会扣减库存。最终运费、库存、物流和付款请以店铺客服确认为准。</div>';
+h+='<label>姓名</label><input id="coName" placeholder="请输入姓名"><label>电话</label><input id="coPhone" placeholder="请输入电话"><label>地址</label><textarea id="coAddr" placeholder="用于估算物流，最终以客服确认为准"></textarea>';
+h+='<label>物流偏好</label><select id="coLog"><option>顺丰快递</option><option>普通快递</option><option>厦门同城自提</option><option>先咨询客服</option></select>';
+h+='<label>备注</label><input id="coNote" placeholder="选填">';
 h+='<p style="text-align:right;margin:10px 0;font-size:15px">参考金额：<b style="color:var(--gc)">¥'+t.toLocaleString()+'</b></p>';
+h+='<p style="font-size:11px;color:#666;line-height:1.7">不做在线支付，不收集支付信息，不接入虚假物流；物流与运费由客服确认后安排。</p>';
 h+='<div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-gold" onclick="doInquiry()">提交购买咨询</button></div>';
 openModal(h)
 }
-
 function doInquiry(){
-var n=document.getElementById("coName").value.trim(),ph=document.getElementById("coPhone").value.trim(),ad=document.getElementById("coAddr").value.trim(),nt=document.getElementById("coNote").value.trim();
+var n=document.getElementById("coName").value.trim(),ph=document.getElementById("coPhone").value.trim(),ad=document.getElementById("coAddr").value.trim(),lg=document.getElementById("coLog").value,nt=document.getElementById("coNote").value.trim();
 if(!n||!ph){toast("请填写姓名和电话","err");return}
-var items=[],t=0;
-C.forEach(function(ci){var p=P.find(function(x){return x.id===ci.id});if(p){items.push({id:p.id,n:p.n,p:p.p,q:ci.q});t+=p.p*ci.q}});
-if(!items.length){toast("购物车中没有可咨询商品","err");return}
+if(!INQ_ITEMS.length){toast("没有可咨询商品","err");return}
+var items=INQ_ITEMS,t=items.reduce(function(s,i){return s+i.p*i.q},0);
 var no="ZX"+Date.now().toString(36).toUpperCase();
-O.push({no:no,name:n,phone:ph,addr:ad,note:nt,total:t,items:items,st:"pending",time:Date.now()});
-C=[];save("o");save("c");closeModal();document.getElementById("cartPanel").classList.remove("open");updateCC();toast("购买咨询已提交，客服将尽快联系您确认");switchTab("orders")
+O.push(normInq({no:no,name:n,phone:ph,addr:ad,note:nt,log:lg,total:t,items:items,st:"pending",time:Date.now()}));
+save("o");
+if(INQ_FROM_CART){C=[];save("c");document.getElementById("cartPanel").classList.remove("open");updateCC()}
+INQ_FROM_CART=!1;INQ_ITEMS=[];closeModal();toast("购买咨询已提交，客服将尽快联系您确认");switchTab("orders")
 }
 
 // ORDERS
 function stBadge(s){var m={pending:'<span class="badge badge-pd">待客服确认</span>',shipping:'<span class="badge badge-sp">客服跟进中</span>',completed:'<span class="badge badge-ok">已完成</span>',cancelled:'<span class="badge badge-xx">已取消</span>'};return m[s]||s}
 
 function showOrder(no){var o=O.find(function(x){return x.no===no});if(!o)return;
-var h='<h3>咨询详情 - '+o.no+'</h3><p style="font-size:13px">提交人:'+o.name+' | 电话:'+o.phone+'</p><p style="font-size:13px">地址:'+o.addr+'</p><p style="font-size:13px">状态:'+stBadge(o.st)+' | 时间:'+fmtDate(o.time)+'</p>';
+var h='<h3>咨询详情 - '+o.no+'</h3><p style="font-size:13px">提交人:'+esc(o.name)+' | 电话:'+esc(o.phone)+'</p><p style="font-size:13px">地址:'+esc(o.addr)+'</p><p style="font-size:13px">物流偏好:'+esc(o.log||"先咨询客服")+'</p><p style="font-size:13px">状态:'+stBadge(o.st)+' | 时间:'+fmtDate(o.time)+'</p>';
 if(o.note)h+='<p style="font-size:13px">备注:'+o.note+'</p>';
 h+='<div class="notice">这是购买咨询记录，不代表订单已生成；库存、价格、物流和付款请以客服确认为准。</div><div class="tbl-wrap"><table class="tbl"><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th></tr>';
 o.items.forEach(function(i){h+='<tr><td>'+i.n+'</td><td>¥'+i.p+'</td><td>'+i.q+'</td><td>¥'+(i.p*i.q)+'</td></tr>'});
@@ -254,48 +371,88 @@ openModal(h)
 function chOrderSt(no){var o=O.find(function(x){return x.no===no});if(!o)return;var ss=["pending","shipping","completed","cancelled"],lb=["待客服确认","客服跟进中","已完成","已取消"],i=ss.indexOf(o.st);i=(i+1)%ss.length;o.st=ss[i];save("o");render();toast("状态:"+lb[i])}
 
 function rOrders(){var ords=O.slice().reverse();if(!ords.length)return '<div style="padding:16px"><h3 style="margin-bottom:12px">📋 购买咨询</h3><div style="text-align:center;padding:40px;color:var(--t2)">暂无咨询记录</div></div>';
-var h='<div style="padding:16px"><h3 style="margin-bottom:12px">📋 购买咨询记录</h3><div class="notice">以下仅为咨询记录，不生成真实订单；最终库存、价格、物流和付款以店铺客服确认为准。</div><div class="tbl-wrap"><table class="tbl"><tr><th>咨询编号</th><th>提交人</th><th>参考金额</th><th>状态</th><th>时间</th><th>操作</th></tr>';
-ords.forEach(function(o){h+='<tr><td>'+o.no+'</td><td>'+o.name+'</td><td>¥'+o.total.toLocaleString()+'</td><td>'+stBadge(o.st)+'</td><td>'+fmtDate(o.time)+'</td><td><button class="btn btn-sm btn-outline" onclick="showOrder(\''+o.no+'\')">详情</button> <button class="btn btn-sm btn-outline" onclick="printOrder(\''+o.no+'\')">🖨️</button></td></tr>'});
+var h='<div style="padding:16px"><h3 style="margin-bottom:12px">📋 购买咨询记录</h3><div class="notice">以下仅为咨询记录，不生成真实订单；最终库存、价格、物流和付款以店铺客服确认为准。当前静态版记录保存在本机浏览器，正式多端同步需接入云端数据库。</div><div class="tbl-wrap"><table class="tbl"><tr><th>咨询编号</th><th>提交人</th><th>物流偏好</th><th>参考金额</th><th>状态</th><th>时间</th><th>操作</th></tr>';
+ords.forEach(function(o){h+='<tr><td>'+esc(o.no)+'</td><td>'+esc(o.name)+'</td><td>'+esc(o.log||"先咨询客服")+'</td><td>¥'+o.total.toLocaleString()+'</td><td>'+stBadge(o.st)+'</td><td>'+fmtDate(o.time)+'</td><td><button class="btn btn-sm btn-outline" onclick="showOrder(\''+o.no+'\')">详情</button> <button class="btn btn-sm btn-outline" onclick="printOrder(\''+o.no+'\')">🖨️</button></td></tr>'});
 h+='</table></div></div>';return h}
 
 // PRINT
 function printOrder(no){var o=O.find(function(x){return x.no===no});if(!o)return;var w=window.open("","_blank","width=800,height=600");
-w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>购买咨询-'+no+'</title><style>body{font-family:"Microsoft YaHei",sans-serif;padding:30px;max-width:600px;margin:auto}h1{text-align:center;border-bottom:2px solid #000;padding-bottom:8px}.info{margin:8px 0;font-size:14px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #000;padding:6px 10px;text-align:left;font-size:13px}th{background:#eee}.tt{text-align:right;font-size:16px;font-weight:bold;margin-top:8px}.ft{text-align:center;margin-top:24px;font-size:12px;color:#666}</style></head><body><h1>'+SET.name+' - 购买咨询</h1><p class="info">咨询编号:'+o.no+' | 时间:'+fmtDate(o.time)+'</p><p class="info">提交人:'+o.name+' | 电话:'+o.phone+'</p><p class="info">地址:'+o.addr+'</p><table><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th></tr>');
+w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>购买咨询-'+no+'</title><style>body{font-family:"Microsoft YaHei",sans-serif;padding:30px;max-width:600px;margin:auto}h1{text-align:center;border-bottom:2px solid #000;padding-bottom:8px}.info{margin:8px 0;font-size:14px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #000;padding:6px 10px;text-align:left;font-size:13px}th{background:#eee}.tt{text-align:right;font-size:16px;font-weight:bold;margin-top:8px}.ft{text-align:center;margin-top:24px;font-size:12px;color:#666}</style></head><body><h1>'+SET.name+' - 购买咨询</h1><p class="info">咨询编号:'+o.no+' | 时间:'+fmtDate(o.time)+'</p><p class="info">提交人:'+o.name+' | 电话:'+o.phone+'</p><p class="info">地址:'+o.addr+'</p><p class="info">物流偏好:'+(o.log||"先咨询客服")+'</p><table><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th></tr>');
 o.items.forEach(function(i){w.document.write('<tr><td>'+i.n+'</td><td>¥'+i.p+'</td><td>'+i.q+'</td><td>¥'+(i.p*i.q)+'</td></tr>')});
 w.document.write('</table><p class="tt">参考合计：¥'+o.total.toLocaleString()+'</p>');if(o.note)w.document.write('<p class="info">备注:'+o.note+'</p>');
 w.document.write('<p class="ft">'+(SET.phone?"电话:"+SET.phone+" | ":"")+(SET.wechat?"微信:"+SET.wechat+" | ":"")+SET.addr+'<br>本页仅为购买咨询参考，最终订单、库存、价格、物流与付款以客服确认为准。<br>感谢您的咨询！</p></body></html>');w.document.close();setTimeout(function(){w.print()},400)}
 
 // ADMIN
-function rAdmin(){var rev=O.filter(function(o){return o.st==="completed"}).reduce(function(s,o){return s+o.total},0),pend=O.filter(function(o){return o.st==="pending"}).length,act=P.filter(function(p){return p.s>0}).length,low=P.filter(function(p){return p.s<30&&p.s>0}).length;
-var h='<div class="admin-panel"><h2>📊 店铺数据</h2><div class="admin-cards"><div class="admin-card" onclick="switchTab(\'orders\')"><div class="n" style="color:var(--gc)">¥'+rev.toLocaleString()+'</div><div class="l">已完成咨询</div></div><div class="admin-card" onclick="switchTab(\'orders\')"><div class="n" style="color:#d2991d">'+pend+'</div><div class="l">待确认</div></div><div class="admin-card"><div class="n" style="color:var(--ac)">'+act+'</div><div class="l">在售商品</div></div><div class="admin-card"><div class="n" style="color:'+(low>0?"var(--rd)":"var(--gr)")+'">'+low+'</div><div class="l">库存预警</div></div></div>';
-h+='<div class="admin-cards"><div class="admin-card" onclick="openProdForm()"><div class="n">📦</div><div class="l">添加商品</div></div><div class="admin-card" onclick="exportData()"><div class="n">📥</div><div class="l">导出数据</div></div><div class="admin-card" onclick="importData()"><div class="n">📤</div><div class="l">导入备份</div></div><div class="admin-card" onclick="openSettings()"><div class="n">⚙️</div><div class="l">店铺设置</div></div></div>';
-h+='<h3 style="margin:16px 0 8px">📦 商品列表</h3><div class="tbl-wrap"><table class="tbl"><tr><th>名称</th><th>分类</th><th>价格</th><th>库存</th><th>操作</th></tr>';
-P.forEach(function(p){h+='<tr><td>'+p.n+'</td><td>'+p.c+'</td><td>¥'+p.p+'</td><td style="color:'+(p.s<30&&p.s>0?"var(--rd)":"")+'">'+p.s+'</td><td><button class="btn btn-sm btn-outline" onclick="openProdForm('+p.id+')">编辑</button> <button class="btn btn-sm btn-red" onclick="delProd('+p.id+')">删除</button></td></tr>'});
-h+='</table></div></div>';return h}
-
-// PRODUCTS TAB
-function rProducts(){var h=rCats();h+='<div class="admin-panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>📦 商品管理</h3><button class="btn btn-gold btn-sm" onclick="openProdForm()">+ 添加</button></div><div class="tbl-wrap"><table class="tbl"><tr><th>名称</th><th>分类</th><th>价格</th><th>库存</th><th>操作</th></tr>';
-var list=getList();list.forEach(function(p){h+='<tr><td>'+p.n+'</td><td>'+p.c+'</td><td>¥'+p.p+'</td><td style="color:'+(p.s<30&&p.s>0?"var(--rd)":"")+'">'+p.s+'</td><td><button class="btn btn-sm btn-outline" onclick="openProdForm('+p.id+')">编辑</button> <button class="btn btn-sm btn-red" onclick="delProd('+p.id+')">删除</button></td></tr>'});
-h+='</table></div></div>';return h}
+function pStBadge(st){var m={on:'<span class="badge badge-ok">已上架</span>',draft:'<span class="badge badge-pd">草稿</span>',off:'<span class="badge badge-xx">已下架</span>'};return m[st]||esc(st)}
+function pThumb(p){var u=p.img||p.i||"📦";if(/^(https?:|data:)/i.test(u))return'<img src="'+esc(u)+'" style="width:38px;height:38px;object-fit:cover;border-radius:6px;display:block">';return'<div style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#1e1e30;border:1px solid var(--bor);border-radius:6px">'+esc(u)+'</div>'}
+function adminList(){return P.filter(function(p){return(admCat==="all"||p.c===admCat)&&(admBrand==="all"||p.b===admBrand)&&(admSt==="all"||p.status===admSt)&&(!admQ||(p.n+" "+p.model+" "+p.b).toLowerCase().indexOf(admQ.toLowerCase())>-1)})}
+function rAdmin(){
+var on=P.filter(function(p){return p.status==="on"}).length,drafts=P.filter(function(p){return p.status==="draft"}).length,pend=O.filter(function(o){return o.st==="pending"}).length,low=P.filter(function(p){return p.s<=p.warn}).length;
+var h='<div class="admin-panel"><div class="admin-top"><h2>📊 商家后台</h2><button class="btn btn-outline btn-sm" onclick="exitAdmin()">退出后台</button></div><div class="notice">静态版后台：修改会即时同步到本机浏览器前台，并保存在当前设备；正式上线后接入云端数据库，才能跨设备、跨访客同步。</div><div class="admin-cards"><div class="admin-card"><div class="n" style="color:var(--ac)">'+on+'</div><div class="l">已上架</div></div><div class="admin-card"><div class="n" style="color:#d2991d">'+drafts+'</div><div class="l">草稿</div></div><div class="admin-card"><div class="n" style="color:'+(pend>0?"#d2991d":"var(--gr)")+'">'+pend+'</div><div class="l">咨询待确认</div></div><div class="admin-card"><div class="n" style="color:'+(low>0?"var(--rd)":"var(--gr)")+'">'+low+'</div><div class="l">库存预警</div></div></div>';
+h+='<div class="admin-cards"><button class="admin-card" type="button" onclick="openProdForm()"><div class="n">📦</div><div class="l">添加商品</div></button><button class="admin-card" type="button" onclick="exportData()"><div class="n">📥</div><div class="l">导出数据</div></button><button class="admin-card" type="button" onclick="importData()"><div class="n">📤</div><div class="l">导入备份</div></button><button class="admin-card" type="button" onclick="openSettings()"><div class="n">⚙️</div><div class="l">店铺设置</div></button></div>';
+h+='<h3 style="margin:16px 0 6px">⚠️ 低库存预警</h3>';
+var lows=P.filter(function(p){return p.s<=p.warn});
+if(!lows.length){h+='<p style="font-size:12px;color:var(--gr)">✅ 暂无低库存商品</p>'}
+else{lows.forEach(function(p){h+='<div class="low-item"><b>'+esc(p.n)+'</b><span style="color:'+(p.s<1?"var(--rd)":"#d2991d")+'">库存 '+p.s+' / 预警线 '+p.warn+'</span><button class="btn btn-sm btn-outline" onclick="adjStock('+p.id+',10)">+10</button></div>'})}
+h+='<h3 style="margin:16px 0 8px">📦 商品管理</h3><div class="filters"><select id="afCat" onchange="admCat=this.value;render()"><option value="all">全部分类</option>'+CATS.map(function(c){return'<option value="'+c+'"'+(admCat===c?" selected":"")+'>'+c+'</option>'}).join('')+'</select>';
+var brands=[];P.forEach(function(p){if(p.b&&brands.indexOf(p.b)===-1)brands.push(p.b)});
+h+='<select id="afBrand" onchange="admBrand=this.value;render()"><option value="all">全部品牌</option>'+brands.map(function(b){return'<option value="'+esc(b)+'"'+(admBrand===b?" selected":"")+'>'+esc(b)+'</option>'}).join('')+'</select>';
+h+='<select id="afSt" onchange="admSt=this.value;render()"><option value="all">全部状态</option><option value="on"'+(admSt==="on"?" selected":"")+'>已上架</option><option value="draft"'+(admSt==="draft"?" selected":"")+'>草稿</option><option value="off"'+(admSt==="off"?" selected":"")+'>已下架</option></select>';
+h+='<input id="afQ" value="'+esc(admQ)+'" oninput="admQ=this.value" placeholder="搜索名称/型号/品牌"><button class="btn btn-sm btn-gold" onclick="admQ=(document.getElementById(\'afQ\').value||\'\');render()">筛选</button></div>';
+h+='<div class="tbl-wrap"><table class="tbl"><tr><th>商品</th><th>品牌/型号</th><th>分类</th><th>价格</th><th>库存</th><th>状态</th><th>操作</th></tr>';
+adminList().forEach(function(p){h+='<tr><td><div style="display:flex;gap:8px;align-items:center;min-width:150px">'+pThumb(p)+'<div><b>'+esc(p.n)+'</b><br><span style="font-size:11px;color:var(--t2)">#'+p.id+'</span></div></div></td><td>'+esc(p.b)+'<br><span style="font-size:11px;color:var(--t2)">'+esc(p.model||"—")+'</span></td><td>'+esc(p.c)+'</td><td>¥'+p.p+'</td><td style="color:'+(p.s<=p.warn?"var(--rd)":"")+'">'+p.s+'</td><td>'+pStBadge(p.status)+'</td><td style="white-space:nowrap"><button class="btn btn-sm btn-outline" onclick="openProdForm('+p.id+')">编辑</button> <button class="btn btn-sm btn-outline" onclick="dupProd('+p.id+')">复制</button> '+(p.status==="on"?'<button class="btn btn-sm btn-outline" onclick="setPSt('+p.id+',\'off\')">下架</button>':'<button class="btn btn-sm btn-outline" onclick="setPSt('+p.id+',\'on\')">上架</button>')+' <button class="btn btn-sm btn-outline" onclick="adjStock('+p.id+',1)">+1</button> <button class="btn btn-sm btn-outline" onclick="adjStock('+p.id+',-1)">-1</button> <button class="btn btn-sm btn-red" onclick="delProd('+p.id+')">删除</button></td></tr>'});
+h+='</table></div>';
+h+='<h3 style="margin:18px 0 8px">📋 购买咨询记录</h3>';
+var ords=O.slice().reverse();
+if(!ords.length){h+='<p style="font-size:12px;color:var(--t2)">暂无咨询记录</p>'}
+else{h+='<div class="tbl-wrap"><table class="tbl"><tr><th>咨询编号</th><th>提交人</th><th>电话</th><th>物流偏好</th><th>参考金额</th><th>状态</th><th>时间</th><th>操作</th></tr>';ords.forEach(function(o){h+='<tr><td>'+esc(o.no)+'</td><td>'+esc(o.name)+'</td><td>'+esc(o.phone)+'</td><td>'+esc(o.log||"先咨询客服")+'</td><td>¥'+o.total.toLocaleString()+'</td><td>'+stBadge(o.st)+'</td><td>'+fmtDate(o.time)+'</td><td><button class="btn btn-sm btn-outline" onclick="showOrder(\''+esc(o.no)+'\')">详情</button></td></tr>'});h+='</table></div>'}
+h+='</div>';return h
+}
+function enterAdmin(){var h='<h3>🔐 商家后台</h3><div class="notice">静态版后台为轻量本地保护，不构成真实账号安全；正式上线需接入用户登录与权限系统。</div><label>后台密码</label><input id="adPw" type="password" placeholder="请输入后台密码"><div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-gold" onclick="checkAdmin()">进入后台</button></div>';openModal(h)}
+function checkAdmin(){var v=(document.getElementById("adPw")||{}).value;if(v===ADMIN_PW){ADMIN_ON=1;closeModal();switchTab("admin");toast("已进入商家后台")}else toast("密码错误","err")}
+function exitAdmin(){ADMIN_ON=0;switchTab("shop");if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search)}
 
 // PRODUCT FORM
-function openProdForm(id){var p=id?P.find(function(x){return x.id===id}):null;var h='<h3>'+(p?"编辑商品":"添加商品")+'</h3>';
-h+='<label>名称</label><input id="pfN" value="'+(p?p.n:"")+'"><label>分类</label><select id="pfC"><option value="底板"'+(p&&p.c==="底板"?" selected":"")+'>底板</option><option value="乒乓球"'+(p&&p.c==="乒乓球"?" selected":"")+'>乒乓球</option><option value="球鞋"'+(p&&p.c==="球鞋"?" selected":"")+'>球鞋</option><option value="配件"'+(p&&p.c==="配件"?" selected":"")+'>配件</option><option value="器材"'+(p&&p.c==="器材"?" selected":"")+'>器材</option></select>';
-h+='<label>品牌</label><input id="pfB" value="'+(p?p.b:"")+'"><label>售价(¥)</label><input id="pfP" type="number" value="'+(p?p.p:99)+'"><label>原价(¥)</label><input id="pfO" type="number" value="'+(p?p.o:129)+'"><label>库存</label><input id="pfS" type="number" value="'+(p?p.s:50)+'"><label>图标(emoji)</label><input id="pfI" value="'+(p?p.i:"📦")+'"><label>描述</label><textarea id="pfD">'+(p?p.d:"")+'</textarea><label>规格</label><input id="pfSp" value="'+(p?p.sp:"")+'"><label>推荐</label><select id="pfF"><option value="1"'+(p&&p.f?" selected":"")+'>是</option><option value="0"'+(p&&!p.f?" selected":"")+'>否</option></select>';
-h+='<div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-gold" onclick="saveProd('+(p?p.id:0)+')">'+(p?"保存":"添加")+'</button></div>';openModal(h)}
-
-function saveProd(id){var n=document.getElementById("pfN").value.trim();if(!n){toast("请输入名称","err");return}
-var d={n:n,c:document.getElementById("pfC").value,b:document.getElementById("pfB").value,p:parseInt(document.getElementById("pfP").value)||99,o:parseInt(document.getElementById("pfO").value)||129,s:parseInt(document.getElementById("pfS").value)||0,i:document.getElementById("pfI").value||"📦",d:document.getElementById("pfD").value.trim(),sp:document.getElementById("pfSp").value.trim(),f:document.getElementById("pfF").value==="1"};
-if(id>0){var idx=P.findIndex(function(x){return x.id===id});if(idx>=0){d.id=id;P[idx]=d}}else{d.id=Math.max.apply(null,P.map(function(x){return x.id}).concat([0]))+1;P.push(d)}save("p");closeModal();render();toast(id>0?"商品已更新":"商品已添加")}
-function delProd(id){if(!confirm("确定删除？"))return;P=P.filter(function(x){return x.id!==id});save("p");render();toast("已删除")}
+function openProdForm(id){
+var p=id?P.find(function(x){return x.id===id}):null;
+var paramsTxt=p&&p.params&&p.params.length?p.params.map(function(x){return x.k+":"+x.v}).join("\n"):(p?p.sp:"");
+var imgsTxt=p&&p.imgs&&p.imgs.length?p.imgs.join("\n"):(p?p.img||p.i:"");
+var tagsTxt=p&&p.tags&&p.tags.length?p.tags.join(","):"";
+var h='<h3>'+(p?"编辑商品":"添加商品")+'</h3><div class="notice">图片字段支持图片 URL 或占位图标；没有真实商品图时，前台自动显示干净的品牌占位视觉。</div><div class="form-grid">';
+h+='<label>商品名称</label><input id="pfN" value="'+esc(p?p.n:"")+'"><label>品牌</label><input id="pfB" value="'+esc(p?p.b:"")+'"><label>准确型号</label><input id="pfM" value="'+esc(p?p.model:"")+'">';
+h+='<label>分类</label><select id="pfC">'+CATS.map(function(c){return'<option value="'+c+'"'+(p&&p.c===c?" selected":"")+'>'+c+'</option>'}).join('')+'</select>';
+h+='<label>上架状态</label><select id="pfSt"><option value="draft"'+(p&&p.status==="draft"?" selected":"")+'>草稿</option><option value="on"'+(p&&p.status==="on"?" selected":"")+'>已上架</option><option value="off"'+(p&&p.status==="off"?" selected":"")+'>已下架</option></select>';
+h+='<label>售价(¥)</label><input id="pfP" type="number" min="0" value="'+(p?p.p:99)+'"><label>划线价(¥)</label><input id="pfO" type="number" min="0" value="'+(p?p.o:129)+'"><label>库存</label><input id="pfS" type="number" min="0" value="'+(p?p.s:50)+'"><label>库存预警线</label><input id="pfW" type="number" min="0" value="'+(p?(p.warn!==undefined?p.warn:30):30)+'">';
+h+='<label>主图</label><input id="pfImg" placeholder="图片URL 或占位图标" value="'+esc(p?p.img||p.i:"")+'"><label>推荐标签</label><input id="pfTags" placeholder="用逗号分隔，如 推荐,新款" value="'+esc(tagsTxt)+'">';
+h+='<label>图片列表</label><textarea id="pfImgs" placeholder="每行一张图片URL或占位图标">'+esc(imgsTxt)+'</textarea><label>核心参数</label><textarea id="pfParams" placeholder="每行一个，格式：参数:值">'+esc(paramsTxt)+'</textarea>';
+h+='<label>适合人群</label><input id="pfFit" value="'+esc(p?p.fit:"")+'"><label>打法</label><input id="pfPlay" value="'+esc(p?p.play:"")+'"><label>预算建议</label><input id="pfBudget" value="'+esc(p?p.budget:"")+'">';
+h+='<label>商品详情</label><textarea id="pfDetail">'+esc(p?p.detail||p.d:"")+'</textarea><label>发货说明</label><textarea id="pfShip">'+esc(p?p.ship:"")+'</textarea><label>售后说明</label><textarea id="pfAfter">'+esc(p?p.after:"")+'</textarea><label>简短描述（列表卡片用）</label><textarea id="pfD">'+esc(p?p.d:"")+'</textarea>';
+h+='</div><div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-gold" onclick="saveProd('+(p?p.id:0)+')">'+(p?"保存":"添加")+'</button></div>';openModal(h)
+}
+function saveProd(id){
+var n=document.getElementById("pfN").value.trim();if(!n){toast("请输入名称","err");return}
+function v(i){var e=document.getElementById(i);return e?e.value.trim():""}
+var params=parseSpecs(v("pfParams").replace(/\n/g,"|"));
+var imgs=v("pfImgs").split(/\n+/).filter(Boolean);
+var tags=v("pfTags").split(/[,，]/).map(function(x){return x.trim()}).filter(Boolean);
+var warnNum=parseInt(v("pfW"));if(isNaN(warnNum))warnNum=30;
+var d={n:n,b:v("pfB")||"待确认",model:v("pfM"),c:document.getElementById("pfC").value,status:document.getElementById("pfSt").value,p:parseFloat(v("pfP"))||0,o:parseFloat(v("pfO"))||0,s:parseInt(v("pfS"))||0,warn:warnNum,img:v("pfImg")||"📦",imgs:imgs.length?imgs:[v("pfImg")||"📦"],params:params,fit:v("pfFit"),play:v("pfPlay"),budget:v("pfBudget"),detail:v("pfDetail")||v("pfD"),ship:v("pfShip")||SHIP_D,after:v("pfAfter")||AFTER_D,tags:tags,d:v("pfD"),sp:params.map(function(x){return x.k+":"+x.v}).join(" | ")};
+d.f=d.tags.indexOf("推荐")>-1;d=normProd(d);
+if(id>0){var idx=P.findIndex(function(x){return x.id===id});if(idx>=0){d.id=id;P[idx]=d}}else{d.id=Math.max.apply(null,P.map(function(x){return x.id}).concat([0]))+1;P.push(d)}
+save("p");closeModal();render();toast(id>0?"商品已更新":"商品已添加")
+}
+function delProd(id){if(!confirm("确定删除？"))return;P=P.filter(function(x){return x.id!==id});C=C.filter(function(x){return x.id!==id});save("p");save("c");updateCC();render();toast("已删除")}
+function dupProd(id){var p=P.find(function(x){return x.id===id});if(!p)return;var d=normProd(JSON.parse(JSON.stringify(p)));d.id=Math.max.apply(null,P.map(function(x){return x.id}).concat([0]))+1;d.n=p.n+"（副本）";d.status="draft";d.tags=(p.tags||[]).filter(function(t){return t!=="推荐"});d.f=!1;P.push(d);save("p");render();toast("已复制为草稿")}
+function setPSt(id,st){var p=P.find(function(x){return x.id===id});if(!p)return;p.status=st;save("p");render();toast(st==="on"?"已上架":st==="draft"?"已保存为草稿":"已下架")}
+function adjStock(id,d){var p=P.find(function(x){return x.id===id});if(!p)return;p.s=Math.max(0,(p.s||0)+d);save("p");render();toast("库存已调整："+p.s)}
 
 // SETTINGS
-function openSettings(){var h='<h3>⚙️ 店铺设置</h3><label>店铺名称</label><input id="setN" value="'+SET.name+'"><label>联系电话</label><input id="setP" value="'+SET.phone+'"><label>微信号</label><input id="setW" value="'+SET.wechat+'"><label>地址</label><textarea id="setA">'+SET.addr+'</textarea><div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-gold" onclick="saveSet()">保存</button></div>';openModal(h)}
-function saveSet(){SET.name=document.getElementById("setN").value.trim()||"旋转乒乓";SET.phone=document.getElementById("setP").value.trim();SET.wechat=document.getElementById("setW").value.trim();SET.addr=document.getElementById("setA").value.trim();save("set");document.getElementById("storeTitle").textContent="🏓 "+SET.name;closeModal();toast("已保存")}
+function openSettings(){var h='<h3>⚙️ 店铺设置</h3><label>店铺名称</label><input id="setN" value="'+esc(SET.name)+'"><label>联系电话</label><input id="setP" value="'+esc(SET.phone)+'"><label>微信号</label><input id="setW" value="'+esc(SET.wechat)+'"><label>地址</label><textarea id="setA">'+esc(SET.addr)+'</textarea><label>后台密码</label><input id="setPw" value="'+esc(ADMIN_PW)+'"><p style="font-size:11px;color:#666">后台为轻量本地保护，正式上线请接入真实登录。</p><div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-gold" onclick="saveSet()">保存</button></div>';openModal(h)}
+function saveSet(){SET.name=document.getElementById("setN").value.trim()||"旋转乒乓";SET.phone=document.getElementById("setP").value.trim();SET.wechat=document.getElementById("setW").value.trim();SET.addr=document.getElementById("setA").value.trim();var pw=document.getElementById("setPw").value.trim();if(pw){ADMIN_PW=pw;sK("apw",ADMIN_PW)}save("set");document.getElementById("storeTitle").textContent="🏓 "+SET.name;closeModal();toast("已保存")}
 
 // DATA
-function exportData(){var d={p:P,o:O,set:SET},j=JSON.stringify(d,null,2),b=new Blob([j],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="旋转乒乓_备份_"+new Date().toISOString().slice(0,10)+".json";a.click();toast("数据已导出")}
-function importData(){var inp=document.createElement("input");inp.type="file";inp.accept=".json";inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(d.p)P=d.p;if(d.o)O=d.o;if(d.set){SET=d.set;document.getElementById("storeTitle").textContent="🏓 "+SET.name}save("p");save("o");save("set");render();toast("数据已恢复！")}catch(ex){toast("格式错误","err")}};r.readAsText(f)};inp.click()}
+function exportData(){var d={v:"0.2",p:P,o:O,set:SET,exportedAt:new Date().toISOString()},j=JSON.stringify(d,null,2),b=new Blob([j],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="旋转乒乓_v0.2_备份_"+new Date().toISOString().slice(0,10)+".json";a.click();toast("数据已导出")}
+function importData(){var inp=document.createElement("input");inp.type="file";inp.accept=".json";inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(d.p)P=d.p.map(normProd);if(d.o)O=d.o.map(normInq);if(d.set){SET=d.set;document.getElementById("storeTitle").textContent="🏓 "+SET.name}save("p");save("o");save("set");render();updateCC();toast("数据已恢复！")}catch(ex){toast("格式错误","err")}};r.readAsText(f)};inp.click()}
 
 // PICK ASSISTANT
 var RECS={
