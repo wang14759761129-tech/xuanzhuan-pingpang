@@ -206,6 +206,24 @@ if(!p.imgs.length&&p.i)p.imgs=[p.i];
 if(p.tags.indexOf("推荐")>-1)p.f=!0;
 return p;
 }
+function isBlank(v){return !String(v==null?"":v).trim()}
+function isTodo(v){return isBlank(v)||/待确认|待录入|型号待确认|占位/.test(String(v))}
+function prodGaps(p){
+p=normProd(p);var g=[];
+if(isBlank(p.n))g.push("名称");
+if(isTodo(p.b))g.push("品牌");
+if(isTodo(p.model))g.push("准确型号");
+if(!/^(https?:|data:)/i.test(p.img||p.i))g.push("真实主图");
+if(!(p.p>0))g.push("售价");
+if(!(p.params&&p.params.length)||p.params.some(function(x){return isTodo(x.v)}))g.push("核心参数");
+if(isTodo(p.fit))g.push("适合人群");
+if(isTodo(p.play))g.push("打法");
+if(isTodo(p.budget))g.push("预算建议");
+if(isTodo(p.detail))g.push("商品详情");
+if(isTodo(p.ship))g.push("发货说明");
+if(isTodo(p.after))g.push("售后说明");
+return g;
+}
 function normInq(o){o=o||{};return{no:o.no||("ZX"+Date.now().toString(36).toUpperCase()),name:o.name||"",phone:o.phone||"",addr:o.addr||"",note:o.note||"",log:o.log||o.logistics||"先咨询客服",total:o.total||0,items:o.items||[],st:o.st||"pending",time:o.time||Date.now()}}
 function migrateData(){
 var raw=gK("p",null),cart=gK("c",null),oldCart=gK("cart",null);
@@ -384,12 +402,18 @@ w.document.write('<p class="ft">'+(SET.phone?"电话:"+SET.phone+" | ":"")+(SET.
 
 // ADMIN
 function pStBadge(st){var m={on:'<span class="badge badge-ok">已上架</span>',draft:'<span class="badge badge-pd">草稿</span>',off:'<span class="badge badge-xx">已下架</span>'};return m[st]||esc(st)}
+function prodBadge(p){var g=prodGaps(p);return g.length?'<span class="badge badge-pd" title="'+esc(g.join("、"))+'">待补'+g.length+'</span>':'<span class="badge badge-ok">完整</span>'}
 function pThumb(p){var u=p.img||p.i||"📦";if(/^(https?:|data:)/i.test(u))return'<img src="'+esc(u)+'" style="width:38px;height:38px;object-fit:cover;border-radius:6px;display:block">';return'<div style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#1e1e30;border:1px solid var(--bor);border-radius:6px">'+esc(u)+'</div>'}
 function adminList(){return P.filter(function(p){return(admCat==="all"||p.c===admCat)&&(admBrand==="all"||p.b===admBrand)&&(admSt==="all"||p.status===admSt)&&(!admQ||(p.n+" "+p.model+" "+p.b).toLowerCase().indexOf(admQ.toLowerCase())>-1)})}
 function rAdmin(){
 var on=P.filter(function(p){return p.status==="on"}).length,drafts=P.filter(function(p){return p.status==="draft"}).length,pend=O.filter(function(o){return o.st==="pending"}).length,low=P.filter(function(p){return p.s<=p.warn}).length;
 var h='<div class="admin-panel"><div class="admin-top"><h2>📊 商家后台</h2><button class="btn btn-outline btn-sm" onclick="exitAdmin()">退出后台</button></div><div class="notice">静态版后台：修改会即时同步到本机浏览器前台，并保存在当前设备；正式上线后接入云端数据库，才能跨设备、跨访客同步。</div><div class="admin-cards"><div class="admin-card"><div class="n" style="color:var(--ac)">'+on+'</div><div class="l">已上架</div></div><div class="admin-card"><div class="n" style="color:#d2991d">'+drafts+'</div><div class="l">草稿</div></div><div class="admin-card"><div class="n" style="color:'+(pend>0?"#d2991d":"var(--gr)")+'">'+pend+'</div><div class="l">咨询待确认</div></div><div class="admin-card"><div class="n" style="color:'+(low>0?"var(--rd)":"var(--gr)")+'">'+low+'</div><div class="l">库存预警</div></div></div>';
 h+='<div class="admin-cards"><button class="admin-card" type="button" onclick="openProdForm()"><div class="n">📦</div><div class="l">添加商品</div></button><button class="admin-card" type="button" onclick="exportData()"><div class="n">📥</div><div class="l">导出数据</div></button><button class="admin-card" type="button" onclick="importData()"><div class="n">📤</div><div class="l">导入备份</div></button><button class="admin-card" type="button" onclick="openSettings()"><div class="n">⚙️</div><div class="l">店铺设置</div></button></div>';
+h+='<h3 style="margin:16px 0 6px">🧾 上架资料准备</h3>';
+var need=P.filter(function(p){return prodGaps(p).length});
+if(!need.length){h+='<p style="font-size:12px;color:var(--gr)">✅ 所有商品资料完整，可直接上架。</p>'}
+else{h+='<p style="font-size:12px;color:#d2991d">'+need.length+' 个商品资料不完整。正式商品需补齐品牌授权、准确型号、真实主图、核心参数、人群/打法/预算、发货与售后说明后再上架。</p>'}
+h+='<div class="btn-row" style="margin-top:6px"><button class="btn btn-sm btn-outline" onclick="downloadTemplate()">📋 下载真实商品资料模板</button><button class="btn btn-sm btn-outline" onclick="openGapList()">查看待补清单</button></div>';
 h+='<h3 style="margin:16px 0 6px">⚠️ 低库存预警</h3>';
 var lows=P.filter(function(p){return p.s<=p.warn});
 if(!lows.length){h+='<p style="font-size:12px;color:var(--gr)">✅ 暂无低库存商品</p>'}
@@ -399,8 +423,8 @@ var brands=[];P.forEach(function(p){if(p.b&&brands.indexOf(p.b)===-1)brands.push
 h+='<select id="afBrand" onchange="admBrand=this.value;render()"><option value="all">全部品牌</option>'+brands.map(function(b){return'<option value="'+esc(b)+'"'+(admBrand===b?" selected":"")+'>'+esc(b)+'</option>'}).join('')+'</select>';
 h+='<select id="afSt" onchange="admSt=this.value;render()"><option value="all">全部状态</option><option value="on"'+(admSt==="on"?" selected":"")+'>已上架</option><option value="draft"'+(admSt==="draft"?" selected":"")+'>草稿</option><option value="off"'+(admSt==="off"?" selected":"")+'>已下架</option></select>';
 h+='<input id="afQ" value="'+esc(admQ)+'" oninput="admQ=this.value" placeholder="搜索名称/型号/品牌"><button class="btn btn-sm btn-gold" onclick="admQ=(document.getElementById(\'afQ\').value||\'\');render()">筛选</button></div>';
-h+='<div class="tbl-wrap"><table class="tbl"><tr><th>商品</th><th>品牌/型号</th><th>分类</th><th>价格</th><th>库存</th><th>状态</th><th>操作</th></tr>';
-adminList().forEach(function(p){h+='<tr><td><div style="display:flex;gap:8px;align-items:center;min-width:150px">'+pThumb(p)+'<div><b>'+esc(p.n)+'</b><br><span style="font-size:11px;color:var(--t2)">#'+p.id+'</span></div></div></td><td>'+esc(p.b)+'<br><span style="font-size:11px;color:var(--t2)">'+esc(p.model||"—")+'</span></td><td>'+esc(p.c)+'</td><td>¥'+p.p+'</td><td style="color:'+(p.s<=p.warn?"var(--rd)":"")+'">'+p.s+'</td><td>'+pStBadge(p.status)+'</td><td style="white-space:nowrap"><button class="btn btn-sm btn-outline" onclick="openProdForm('+p.id+')">编辑</button> <button class="btn btn-sm btn-outline" onclick="dupProd('+p.id+')">复制</button> '+(p.status==="on"?'<button class="btn btn-sm btn-outline" onclick="setPSt('+p.id+',\'off\')">下架</button>':'<button class="btn btn-sm btn-outline" onclick="setPSt('+p.id+',\'on\')">上架</button>')+' <button class="btn btn-sm btn-outline" onclick="adjStock('+p.id+',1)">+1</button> <button class="btn btn-sm btn-outline" onclick="adjStock('+p.id+',-1)">-1</button> <button class="btn btn-sm btn-red" onclick="delProd('+p.id+')">删除</button></td></tr>'});
+h+='<div class="tbl-wrap"><table class="tbl"><tr><th>商品</th><th>品牌/型号</th><th>分类</th><th>价格</th><th>库存</th><th>状态</th><th>资料</th><th>操作</th></tr>';
+adminList().forEach(function(p){h+='<tr><td><div style="display:flex;gap:8px;align-items:center;min-width:150px">'+pThumb(p)+'<div><b>'+esc(p.n)+'</b><br><span style="font-size:11px;color:var(--t2)">#'+p.id+'</span></div></div></td><td>'+esc(p.b)+'<br><span style="font-size:11px;color:var(--t2)">'+esc(p.model||"—")+'</span></td><td>'+esc(p.c)+'</td><td>¥'+p.p+'</td><td style="color:'+(p.s<=p.warn?"var(--rd)":"")+'">'+p.s+'</td><td>'+pStBadge(p.status)+'</td><td>'+prodBadge(p)+'</td><td style="white-space:nowrap"><button class="btn btn-sm btn-outline" onclick="openProdForm('+p.id+')">编辑</button> <button class="btn btn-sm btn-outline" onclick="dupProd('+p.id+')">复制</button> '+(p.status==="on"?'<button class="btn btn-sm btn-outline" onclick="setPSt('+p.id+',\'off\')">下架</button>':'<button class="btn btn-sm btn-outline" onclick="setPSt('+p.id+',\'on\')">上架</button>')+' <button class="btn btn-sm btn-outline" onclick="adjStock('+p.id+',1)">+1</button> <button class="btn btn-sm btn-outline" onclick="adjStock('+p.id+',-1)">-1</button> <button class="btn btn-sm btn-red" onclick="delProd('+p.id+')">删除</button></td></tr>'});
 h+='</table></div>';
 h+='<h3 style="margin:18px 0 8px">📋 购买咨询记录</h3>';
 var ords=O.slice().reverse();
@@ -438,12 +462,20 @@ var tags=v("pfTags").split(/[,，]/).map(function(x){return x.trim()}).filter(Bo
 var warnNum=parseInt(v("pfW"));if(isNaN(warnNum))warnNum=30;
 var d={n:n,b:v("pfB")||"待确认",model:v("pfM"),c:document.getElementById("pfC").value,status:document.getElementById("pfSt").value,p:parseFloat(v("pfP"))||0,o:parseFloat(v("pfO"))||0,s:parseInt(v("pfS"))||0,warn:warnNum,img:v("pfImg")||"📦",imgs:imgs.length?imgs:[v("pfImg")||"📦"],params:params,fit:v("pfFit"),play:v("pfPlay"),budget:v("pfBudget"),detail:v("pfDetail")||v("pfD"),ship:v("pfShip")||SHIP_D,after:v("pfAfter")||AFTER_D,tags:tags,d:v("pfD"),sp:params.map(function(x){return x.k+":"+x.v}).join(" | ")};
 d.f=d.tags.indexOf("推荐")>-1;d=normProd(d);
+if(d.status==="on"){var g=prodGaps(d);if(g.length){toast("上架前需补齐："+g.slice(0,3).join("、")+(g.length>3?" 等"+g.length+"项":""),"err");return}}
 if(id>0){var idx=P.findIndex(function(x){return x.id===id});if(idx>=0){d.id=id;P[idx]=d}}else{d.id=Math.max.apply(null,P.map(function(x){return x.id}).concat([0]))+1;P.push(d)}
 save("p");closeModal();render();toast(id>0?"商品已更新":"商品已添加")
 }
 function delProd(id){if(!confirm("确定删除？"))return;P=P.filter(function(x){return x.id!==id});C=C.filter(function(x){return x.id!==id});save("p");save("c");updateCC();render();toast("已删除")}
 function dupProd(id){var p=P.find(function(x){return x.id===id});if(!p)return;var d=normProd(JSON.parse(JSON.stringify(p)));d.id=Math.max.apply(null,P.map(function(x){return x.id}).concat([0]))+1;d.n=p.n+"（副本）";d.status="draft";d.tags=(p.tags||[]).filter(function(t){return t!=="推荐"});d.f=!1;P.push(d);save("p");render();toast("已复制为草稿")}
-function setPSt(id,st){var p=P.find(function(x){return x.id===id});if(!p)return;p.status=st;save("p");render();toast(st==="on"?"已上架":st==="draft"?"已保存为草稿":"已下架")}
+function setPSt(id,st){var p=P.find(function(x){return x.id===id});if(!p)return;if(st==="on"){var g=prodGaps(p);if(g.length){toast("上架前需补齐："+g.slice(0,3).join("、")+(g.length>3?" 等"+g.length+"项":""),"err");return}}p.status=st;save("p");render();toast(st==="on"?"已上架":st==="draft"?"已保存为草稿":"已下架")}
+function openGapList(){
+var gs=P.filter(function(p){return prodGaps(p).length});
+if(!gs.length){toast("所有商品资料完整");return}
+var h='<h3>🧾 资料待补清单</h3><p style="font-size:12px;color:var(--t2);margin-bottom:8px">共 '+gs.length+' 个商品资料不完整，补齐后才能作为正式商品上架。</p>';
+gs.forEach(function(p){var g=prodGaps(p);h+='<div style="padding:10px 0;border-bottom:1px solid var(--bor)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+esc(p.n)+'</b><span class="badge badge-pd">缺 '+g.length+' 项</span></div><div style="font-size:12px;color:var(--t2);margin:4px 0 6px">'+g.map(esc).join("、")+'</div><button class="btn btn-sm btn-outline" onclick="closeModal();openProdForm('+p.id+')">去补齐</button></div>'});
+h+='<div class="btn-row" style="margin-top:10px"><button class="btn btn-outline" onclick="closeModal()">关闭</button></div>';openModal(h)
+}
 function adjStock(id,d){var p=P.find(function(x){return x.id===id});if(!p)return;p.s=Math.max(0,(p.s||0)+d);save("p");render();toast("库存已调整："+p.s)}
 
 // SETTINGS
@@ -451,8 +483,12 @@ function openSettings(){var h='<h3>⚙️ 店铺设置</h3><label>店铺名称</
 function saveSet(){SET.name=document.getElementById("setN").value.trim()||"旋转乒乓";SET.phone=document.getElementById("setP").value.trim();SET.wechat=document.getElementById("setW").value.trim();SET.addr=document.getElementById("setA").value.trim();var pw=document.getElementById("setPw").value.trim();if(pw){ADMIN_PW=pw;sK("apw",ADMIN_PW)}save("set");document.getElementById("storeTitle").textContent="🏓 "+SET.name;closeModal();toast("已保存")}
 
 // DATA
-function exportData(){var d={v:"0.2",p:P,o:O,set:SET,exportedAt:new Date().toISOString()},j=JSON.stringify(d,null,2),b=new Blob([j],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="旋转乒乓_v0.2_备份_"+new Date().toISOString().slice(0,10)+".json";a.click();toast("数据已导出")}
-function importData(){var inp=document.createElement("input");inp.type="file";inp.accept=".json";inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(d.p)P=d.p.map(normProd);if(d.o)O=d.o.map(normInq);if(d.set){SET=d.set;document.getElementById("storeTitle").textContent="🏓 "+SET.name}save("p");save("o");save("set");render();updateCC();toast("数据已恢复！")}catch(ex){toast("格式错误","err")}};r.readAsText(f)};inp.click()}
+function downloadTemplate(){
+var tmpl=CATS.map(function(c,i){return{id:i+1,n:"请填写真实"+c+"名称",c:c,status:"draft",b:"",model:"",p:0,o:0,s:0,warn:10,i:"",imgs:[],params:[{k:"核心参数1",v:"如 重量/层数/硬度/厚度/尺码"},{k:"核心参数2",v:""}],fit:"",play:"",budget:"",detail:"",ship:SHIP_D,after:AFTER_D,tags:[],d:""}});
+var d={v:"0.3",type:"真实商品资料模板",guide:"填写后通过后台“导入备份”导入；字段含义见 ARCHITECTURE.md。导入前请先导出当前数据备份。",p:tmpl,o:[],set:SET,exportedAt:new Date().toISOString()},j=JSON.stringify(d,null,2),b=new Blob([j],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="旋转乒乓_真实商品资料模板_v0.3.json";a.click();toast("模板已下载，导入前记得先备份当前数据")
+}
+function exportData(){var d={v:"0.3",p:P,o:O,set:SET,exportedAt:new Date().toISOString()},j=JSON.stringify(d,null,2),b=new Blob([j],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="旋转乒乓_v0.3_备份_"+new Date().toISOString().slice(0,10)+".json";a.click();toast("数据已导出")}
+function importData(){if(!confirm("导入会覆盖当前商品与咨询数据，建议先导出备份。确定继续？"))return;var inp=document.createElement("input");inp.type="file";inp.accept=".json";inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(d.p)P=d.p.map(normProd);if(d.o)O=d.o.map(normInq);if(d.set){SET=d.set;document.getElementById("storeTitle").textContent="🏓 "+SET.name}save("p");save("o");save("set");render();updateCC();toast("数据已恢复！")}catch(ex){toast("格式错误","err")}};r.readAsText(f)};inp.click()}
 
 // PICK ASSISTANT
 var RECS={
